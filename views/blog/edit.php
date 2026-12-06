@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>New post - Ink</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="topbar wide">
+    <nav class="topbar-inner" aria-label="Main">
+        <a class="brand" href="#">Inkwell</a>
+        <a href="#">View site</a>
+        <a href="#">Log out</a>
+    </nav>
+</header>
+
+<div class="admin">
+    <nav class="menu" aria-label="Admin">
+        <a href="#">Dashboard</a>
+        <a href="index.php?action=blog_index" class="active">Posts</a>
+        <a href="index.php?action=blog_create" aria-current="page">New post</a>
+    </nav>
+
+    <main class="content">
+        <div class="page-head">
+            <h1>Edit post</h1>
+        </div>
+
+        <form action="index.php?id=<?= $post['id'] ?>" class="edit-grid" method="post">
+            <input type="hidden" name="action"  value="blog_update">
+
+            <section class="panel sheet">
+                <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= $post['title'] ?>" required>
+                <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required><?= $post['content'] ?></textarea>
+            </section>
+
+            <aside class="side">
+                <div class="panel box">
+                    <h2>Publish</h2>
+                    <div class="buttons">
+                        <button type="submit" class="btn primary" name="status" value="published">Publish</button>
+                    </div>
+                </div>
+
+            </aside>
+        </form>
+
+        <form method="post" action="index.php"
+              onsubmit="return confirm('Delete this post?')" style="padding-top: 25px;">
+            <input type="hidden" name="action" value="blog_destroy">
+            <input type="hidden" name="id" value="<?= (int) $post['id'] ?>">
+            <button type="submit" class="btn danger">Delete</button>
+        </form>
+    </main>
+</div>
+</body>
+</html>

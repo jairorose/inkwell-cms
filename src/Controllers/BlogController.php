@@ -59,12 +59,36 @@ class BlogController
 
     public function edit(int $id)
     {
+        $pdo = Connection::get()->connect();
 
+        $sql = "SELECT * FROM posts WHERE id = :id";
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        $post = $stmt->fetch();
+
+        require '../views/blog/edit.php';
     }
 
-    public function update()
+    public function update(int $id)
     {
+        $pdo = Connection::get()->connect();
 
+        $title = $_POST['title'];
+        $content = $_POST['content'];
+
+        $sql = "UPDATE posts SET title = :title, content = :content WHERE id = :id";
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->bindValue(':title', $title);
+        $stmt->bindValue(':content', $content);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        header("Location: index.php?action=blog_show&id=$id");
+        exit;
     }
 
     public function destroy()

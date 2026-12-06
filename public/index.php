@@ -13,9 +13,9 @@ match ($action)
     'blog_create' => $blogController->create(),
     'blog_store' => $blogController->store(),
     'blog_show' => $blogController->show((int)$_GET['id']),
-    'blog_edit' => $blogController->edit(),
-    'blog_update' => $blogController->update(),
-    'blog_destroy' => $blogController->destroy()
+    'blog_edit' => $blogController->edit((int)$_GET['id']),
+    'blog_update' => $blogController->update((int)$_GET['id']),
+    'blog_destroy' => $blogController->destroy((int)$_GET['id'])
 }
 
 ?>
