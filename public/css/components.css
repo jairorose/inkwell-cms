@@ -27,6 +27,11 @@
     background: #dedee3;
 }
 
+.danger {
+    background: #ff0000;
+    color: #fff;
+}
+
 .link {
     color: var(--accent);
     font-size: 13px;
