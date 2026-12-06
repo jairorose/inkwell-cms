@@ -91,9 +91,18 @@ class BlogController
         exit;
     }
 
-    public function destroy()
+    public function destroy(int $id)
     {
+        $pdo = Connection::get()->connect();
 
+        $sql = "DELETE FROM posts WHERE id = :id";
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        header("Location: index.php");
+        exit;
     }
 }
 
