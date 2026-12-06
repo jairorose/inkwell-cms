@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>New post - InkWell</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<!-- PHP: check the session here, then include the admin header and menu -->
+<header class="topbar wide">
+    <nav class="topbar-inner" aria-label="Main">
+        <a class="brand" href="dashboard.html">InkWell Admin</a>
+        <a href="index.html">View site</a>
+        <a href="index.html">Log out</a>
+    </nav>
+</header>
+
+<div class="admin">
+    <nav class="menu" aria-label="Admin">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="posts.html">Posts</a>
+        <a href="editor.html" class="active" aria-current="page">New post</a>
+    </nav>
+
+    <main class="content">
+        <div class="page-head">
+            <h1>New post</h1>
+        </div>
+
+        <form class="edit-grid" action="index.php" method="post">
+            <input type="hidden" name="action" value="blog_store">
+
+            <section class="panel sheet">
+                <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" required>
+                <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required></textarea>
+            </section>
+
+            <aside class="side">
+                <div class="panel box">
+                    <h2>Publish</h2>
+                    <div class="buttons">
+                        <button type="submit" class="btn primary" name="status" value="published">Publish</button>
+                        <!-- <button type="submit" class="btn secondary" name="status" value="draft">Save draft</button> -->
+                    </div>
+                </div>
+            </aside>
+        </form>
+    </main>
+</div>
+</body>
+</html>

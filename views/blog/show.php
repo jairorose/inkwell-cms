@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title><?= $post['title'] ?> - Inkwell</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+<!-- PHP: include header -->
+<header class="topbar">
+    <nav class="topbar-inner" aria-label="Main">
+        <a class="brand" href="index.php">Inkwell</a>
+        <a href="#">Blog</a>
+        <a href="#">Log in</a>
+    </nav>
+</header>
+
+<main class="public">
+    <article class="article">
+        <div class="kicker"><?= $post['created_at'] ?></div>
+        <h1><?= $post['title'] ?></h1>
+        <div class="cover c0"></div>
+        <div class="post-content"><?= $post['content'] ?></div>
+        <a href="index.php?action=blog_index">‹ All posts</a>
+    </article>
+</main>
+</body>
+</html>

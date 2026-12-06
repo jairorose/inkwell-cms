@@ -1,0 +1,108 @@
+/* Components shared between pages */
+
+/* Buttons and links */
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 980px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.primary:hover {
+    background: #0077ed;
+}
+
+.secondary {
+    background: var(--fill);
+}
+
+.secondary:hover {
+    background: #dedee3;
+}
+
+.link {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.link.red {
+    color: var(--red);
+}
+
+/* Form fields */
+.field {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d2d2d7;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 15px;
+}
+
+/* Frosted glass top bar */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 52px;
+    background: rgba(251, 251, 253, .78);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+.topbar.wide .topbar-inner {
+    max-width: none;
+}
+
+.brand {
+    margin-right: auto;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+.topbar a:not(.brand, .btn) {
+    color: var(--text);
+    font-size: 13px;
+    opacity: .8;
+}
+
+/* Cover colors */
+.c0 {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+}
+
+.c1 {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+}
+
+.c2 {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+}
+
+.c3 {
+    background: linear-gradient(135deg, #d4fc79, #96e6a1);
+}
+
+.c4 {
+    background: linear-gradient(135deg, #434343, #1d1d1f);
+}

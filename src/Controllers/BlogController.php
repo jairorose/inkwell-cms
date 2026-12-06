@@ -1,0 +1,77 @@
+<?php
+
+use Database\Connection as Connection;
+
+class BlogController
+{
+    public function index()
+    {
+        $pdo = Connection::get()->connect();
+
+        $sql = "SELECT * FROM posts ORDER BY created_at DESC";
+        $stmt = $pdo->query($sql);
+
+        $posts = $stmt->fetchAll();
+
+        require '../views/blog/index.php';
+    }
+
+    public function create()
+    {
+        require '../views/blog/create.php';
+    }
+
+    public function store()
+    {
+        // Step 1: save to database
+        $pdo = Connection::get()->connect();
+
+        $title = $_POST['title'];
+        $content = $_POST['content'];
+
+        $sql = "INSERT INTO posts (title, content) VALUES (:title, :content) RETURNING id";
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->bindValue(':title', $title);
+        $stmt->bindValue(':content', $content);
+        $stmt->execute();
+
+        $id = (int) $stmt->fetchColumn();
+
+        header("Location: index.php?action=blog_show&id=$id");
+        exit;
+    }
+
+    public function show(int $id)
+    {
+        $pdo = Connection::get()->connect();
+
+        $sql = "SELECT * FROM posts WHERE id = :id";
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        $post = $stmt->fetch();
+
+        require '../views/blog/show.php';
+    }
+
+    public function edit(int $id)
+    {
+
+    }
+
+    public function update()
+    {
+
+    }
+
+    public function destroy()
+    {
+
+    }
+}
+
+
+
