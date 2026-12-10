@@ -2,21 +2,28 @@
 
 require __DIR__ . '/../src/Database/Connection.php';
 require '../src/Controllers/BlogController.php';
+require '../src/Controllers/LoginController.php';
 
-$blogController = new BlogController();
+$blog = new BlogController();
+$auth = new LoginController();
 
 $action = $_POST['action'] ?? $_GET['action'] ?? 'blog_index';
 $id = $_POST['id'] ?? $_GET['id'] ?? null;
 
 match ($action)
 {
-    'blog_index' => $blogController->index(),
-    'blog_create' => $blogController->create(),
-    'blog_store' => $blogController->store(),
-    'blog_show' => $blogController->show((int)$id),
-    'blog_edit' => $blogController->edit((int)$id),
-    'blog_update' => $blogController->update((int)$id),
-    'blog_destroy' => $blogController->destroy((int)$id)
+    'blog_index' => $blog->index(),
+    'blog_create' => $blog->create(),
+    'blog_store' => $blog->store(),
+    'blog_show' => $blog->show((int)$id),
+    'blog_edit' => $blog->edit((int)$id),
+    'blog_update' => $blog->update((int)$id),
+    'blog_destroy' => $blog->destroy((int)$id),
+    'auth_login_form' => $auth->loginForm(),
+    'auth_dashboard' => $auth->adminDashboard(),
+    'auth_login' => $auth->login(),
+    'auth_logout' => $auth->logout(),
+    default => $blog->index()
 }
 
 ?>

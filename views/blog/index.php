@@ -13,9 +13,9 @@
 <!-- PHP: include header -->
 <header class="topbar">
     <nav class="topbar-inner" aria-label="Main">
-        <a class="brand" href="index.html">Inkwell</a>
+        <a class="brand" href="index.php">Inkwell</a>
         <a href="#">Blog</a>
-        <a href="#">Log in</a>
+        <a href="index.php?action=auth_login_form">Log in</a>
     </nav>
 </header>
 
@@ -29,15 +29,15 @@
         <?php if(empty($posts)): ?>
             <p>No blogs to see here..</p>
         <?php else: ?>
-        <?php foreach($posts as $post): ?>
-            <a class="card" href="index.php?action=blog_show&id=<?= $post['id'] ?>">
-                <div class="cover c0"></div>
-                <div class="card-text">
-                    <h2><?= $post['title'] ?></h2>
-                    <p>Good design starts with leaving things out. What remains gets room to breathe.</p>
-                </div>
-            </a>
-        <?php endforeach; ?>
+            <?php foreach($posts as $post): ?>
+                <a class="card" href="index.php?action=blog_show&id=<?= $post['id'] ?>">
+                    <div class="cover c0"></div>
+                    <div class="card-text">
+                        <h2><?= $post['title'] ?></h2>
+                        <p>Good design starts with leaving things out. What remains gets room to breathe.</p>
+                    </div>
+                </a>
+            <?php endforeach; ?>
         <?php endif; ?>
     </div>
 </main>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Dashboard - Ink</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<!-- PHP: check the session here, then include the admin header and menu -->
+<header class="topbar wide">
+    <nav class="topbar-inner" aria-label="Main">
+        <a class="brand" href="">Inkwell Admin</a>
+        <a href="index.php">View site</a>
+        <a href="#">Log out</a>
+    </nav>
+</header>
+
+<div class="admin">
+    <nav class="menu" aria-label="Admin">
+        <a href="index.php?action=admin_dashboard" class="active" aria-current="page">Dashboard</a>
+        <a href="#">Posts</a>
+        <a href="index.php?action=blog_create">New post</a>
+    </nav>
+
+    <main class="content">
+        <div class="page-head">
+            <h1>Dashboard</h1>
+            <a class="btn primary" href="index.php?action=blog_create">New post</a>
+        </div>
+
+        <div class="stats">
+            <div class="panel stat"><strong>3</strong><span>Posts</span></div>
+            <div class="panel stat"><strong>2</strong><span>Published</span></div>
+            <div class="panel stat"><strong>1</strong><span>Drafts</span></div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
