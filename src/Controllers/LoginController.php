@@ -1,22 +1,27 @@
 <?php
 
 use Database\Connection as Connection;
+use Controllers\Auth as Auth;
 
 class LoginController
 {
     public function loginForm()
     {
+        Auth::requireQuest();
+
         require '../views/admin/login.php';
     }
 
     public function adminDashboard()
     {
+        Auth::requireLogin();
+
         require '../views/admin/dashboard.php';
     }
 
     public function login()
     {
-        //echo password_hash('wachtwoord', PASSWORD_ARGON2ID);
+        Auth::requireQuest();
 
         $username = $_POST['username'];
         $password = $_POST['password'];
@@ -33,13 +38,13 @@ class LoginController
 
         if ($dbUser == null || !(password_verify($password, $dbUser['password_hash'])))
         {
-            echo "Wrong credentials, click <a href='index.php?action=auth_login_form'>here to try again.</a>";
+            $error = "Incorrect username or password.";
+            require '../views/admin/login.php';
             exit;
         }
 
-        //session_start();
+        session_regenerate_id(true);
         $_SESSION['user_id'] = $dbUser['id'];
-
         header('Location: index.php?action=auth_dashboard');
         exit;
     }
