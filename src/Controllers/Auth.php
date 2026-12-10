@@ -1,8 +1,15 @@
 <?php
 
-use Database\Connection as Connection;
+namespace Controllers;
 
-class AuthController
+class Auth
 {
-
+    public static function requireLogin(): void
+    {
+        if (!isset($_SESSION['user_id']))
+        {
+            header('Location: index.php?action=auth_login_form');
+            exit;
+        }
+    }
 }

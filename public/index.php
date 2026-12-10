@@ -3,6 +3,7 @@
 session_start();
 
 require __DIR__ . '/../src/Database/Connection.php';
+require __DIR__ . '/../src/Controllers/Auth.php';
 require '../src/Controllers/BlogController.php';
 require '../src/Controllers/LoginController.php';
 

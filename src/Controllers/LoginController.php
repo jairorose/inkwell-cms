@@ -1,6 +1,7 @@
 <?php
 
 use Database\Connection as Connection;
+use Controllers\Auth as Auth;
 
 class LoginController
 {
@@ -11,13 +12,13 @@ class LoginController
 
     public function adminDashboard()
     {
+        Auth::requireLogin();
+
         require '../views/admin/dashboard.php';
     }
 
     public function login()
     {
-        //echo password_hash('wachtwoord', PASSWORD_ARGON2ID);
-
         $username = $_POST['username'];
         $password = $_POST['password'];
 

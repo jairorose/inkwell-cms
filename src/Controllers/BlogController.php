@@ -1,6 +1,7 @@
 <?php
 
 use Database\Connection as Connection;
+use Controllers\Auth as Auth;
 
 class BlogController
 {
@@ -18,11 +19,15 @@ class BlogController
 
     public function create()
     {
-        require '../views/blog/create.php';
+        Auth::requireLogin();
+
+        require '../views/admin/create.php';
     }
 
     public function store()
     {
+        Auth::requireLogin();
+
         // Step 1: save to database
         $pdo = Connection::get()->connect();
 
@@ -59,6 +64,8 @@ class BlogController
 
     public function edit(int $id)
     {
+        Auth::requireLogin();
+
         $pdo = Connection::get()->connect();
 
         $sql = "SELECT * FROM posts WHERE id = :id";
@@ -69,11 +76,13 @@ class BlogController
 
         $post = $stmt->fetch();
 
-        require '../views/blog/edit.php';
+        require '../views/admin/edit.php';
     }
 
     public function update(int $id)
     {
+        Auth::requireLogin();
+
         $pdo = Connection::get()->connect();
 
         $title = $_POST['title'];
@@ -93,6 +102,8 @@ class BlogController
 
     public function destroy(int $id)
     {
+        Auth::requireLogin();
+
         $pdo = Connection::get()->connect();
 
         $sql = "DELETE FROM posts WHERE id = :id";
