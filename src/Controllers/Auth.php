@@ -12,4 +12,13 @@ class Auth
             exit;
         }
     }
+
+    public static function requireQuest(): void
+    {
+        if (isset($_SESSION['user_id']))
+        {
+            header('Location: index.php?action=auth_dashboard');
+            exit;
+        }
+    }
 }

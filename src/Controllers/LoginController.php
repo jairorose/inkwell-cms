@@ -7,6 +7,8 @@ class LoginController
 {
     public function loginForm()
     {
+        Auth::requireQuest();
+
         require '../views/admin/login.php';
     }
 
@@ -19,6 +21,8 @@ class LoginController
 
     public function login()
     {
+        Auth::requireQuest();
+
         $username = $_POST['username'];
         $password = $_POST['password'];
 

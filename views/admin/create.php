@@ -31,7 +31,7 @@
             <h1>New post</h1>
         </div>
 
-        <form class="edit-grid" action="../blog/index.php" method="post">
+        <form class="edit-grid" action="index.php" method="post">
             <input type="hidden" name="action" value="blog_store">
 
             <section class="panel sheet">
