@@ -112,7 +112,7 @@ class BlogController
         $stmt->bindValue(':id', $id);
         $stmt->execute();
 
-        header("Location: index.php");
+        header("Location: index.php?action=auth_show_posts");
         exit;
     }
 }

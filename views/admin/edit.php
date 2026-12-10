@@ -21,7 +21,7 @@
 <div class="admin">
     <nav class="menu" aria-label="Admin">
         <a href="#">Dashboard</a>
-        <a href="index.php?action=blog_index" class="active">Posts</a>
+        <a href="index.php?action=auth_show_posts" class="active">Posts</a>
         <a href="index.php?action=blog_create" aria-current="page">New post</a>
     </nav>
 

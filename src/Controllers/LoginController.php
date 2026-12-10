@@ -19,6 +19,20 @@ class LoginController
         require '../views/admin/dashboard.php';
     }
 
+    public function showPosts()
+    {
+        Auth::requireLogin();
+
+        $pdo = Connection::get()->connect();
+
+        $sql = "SELECT * FROM posts ORDER BY created_at DESC";
+        $stmt = $pdo->query($sql);
+
+        $posts = $stmt->fetchAll();
+
+        require '../views/admin/posts.php';
+    }
+
     public function login()
     {
         Auth::requireQuest();

@@ -211,6 +211,77 @@
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent);
 }
 
+/* Tags */
+.row.tags-row {
+    grid-template-columns: minmax(0, 1fr) 160px 100px;
+}
+
+.row .tags {
+    margin-top: 6px;
+}
+
+.form-panel {
+    max-width: 520px;
+    padding: 28px;
+}
+
+.label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.label:first-child {
+    margin-top: 0;
+}
+
+.help {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.form-panel .buttons {
+    margin-top: 24px;
+}
+
+.tag-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tag-option {
+    position: relative;
+}
+
+.tag-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.tag-option span {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 980px;
+    background: var(--fill);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tag-option input:checked + span {
+    background: var(--accent);
+    color: #fff;
+}
+
+.tag-option input:focus-visible + span {
+    outline: 3px solid rgba(0, 113, 227, .5);
+    outline-offset: 2px;
+}
+
+
 @media (max-width: 960px) {
     .edit-grid {
         grid-template-columns: 1fr;
