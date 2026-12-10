@@ -13,17 +13,17 @@
 <!-- PHP: check the session here, then include the admin header and menu -->
 <header class="topbar wide">
     <nav class="topbar-inner" aria-label="Main">
-        <a class="brand" href="dashboard.html">InkWell Admin</a>
-        <a href="index.html">View site</a>
-        <a href="index.html">Log out</a>
+        <a class="brand" href="index.php?action=admin_dashboard">InkWell Admin</a>
+        <a href="index.php">View site</a>
+        <a href="#">Log out</a>
     </nav>
 </header>
 
 <div class="admin">
     <nav class="menu" aria-label="Admin">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="posts.html">Posts</a>
-        <a href="editor.html" class="active" aria-current="page">New post</a>
+        <a href="index.php?action=admin_dashboard">Dashboard</a>
+        <a href="#">Posts</a>
+        <a href="index.php?action=blog_create" class="active" aria-current="page">New post</a>
     </nav>
 
     <main class="content">
