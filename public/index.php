@@ -24,6 +24,7 @@ match ($action)
     'blog_destroy' => $blog->destroy((int)$id),
     'auth_login_form' => $auth->loginForm(),
     'auth_dashboard' => $auth->adminDashboard(),
+    'auth_show_posts' => $auth->showPosts(),
     'auth_login' => $auth->login(),
     'auth_logout' => $auth->logout(),
     default => $blog->index()
