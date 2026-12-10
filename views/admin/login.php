@@ -23,6 +23,9 @@
         <input type="hidden" name="action" value="auth_login">
 
         <h1>Log in to Inkwell</h1>
+            <?php if (isset($error)): ?>
+                <p class="alert" role="alert"><?= $error ?></p>
+            <?php endif; ?>
         <input class="field" type="text" name="username" placeholder="Username" aria-label="Username" autocomplete="username" required>
         <input class="field" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
         <button type="submit" class="btn primary">Log in</button>

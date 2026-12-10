@@ -34,11 +34,11 @@ class LoginController
 
         if ($dbUser == null || !(password_verify($password, $dbUser['password_hash'])))
         {
-            echo "Wrong credentials, click <a href='index.php?action=auth_login_form'>here to try again.</a>";
+            $error = "Incorrect username or password.";
+            require '../views/admin/login.php';
             exit;
         }
 
-        //session_start();
         $_SESSION['user_id'] = $dbUser['id'];
 
         header('Location: index.php?action=auth_dashboard');
