@@ -15,7 +15,7 @@
     <nav class="topbar-inner" aria-label="Main">
         <a class="brand" href="index.php">Inkwell</a>
         <a href="#">Blog</a>
-        <a href="index.php?action=admin_login_form">Log in</a>
+        <a href="index.php?action=auth_login_form">Log in</a>
     </nav>
 </header>
 

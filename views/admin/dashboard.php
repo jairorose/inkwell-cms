@@ -15,7 +15,7 @@
     <nav class="topbar-inner" aria-label="Main">
         <a class="brand" href="">Inkwell Admin</a>
         <a href="index.php">View site</a>
-        <a href="#">Log out</a>
+        <a href="index.php?action=auth_logout">Log out</a>
     </nav>
 </header>
 
