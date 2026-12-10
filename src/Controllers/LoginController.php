@@ -37,7 +37,7 @@ class LoginController
             exit;
         }
 
-        session_start();
+        //session_start();
         $_SESSION['user_id'] = $dbUser['id'];
 
         header('Location: index.php?action=auth_dashboard');
@@ -46,6 +46,9 @@ class LoginController
 
     public function logout()
     {
-
+        $_SESSION = [];
+        session_destroy();
+        header('Location: index.php?action=auth_login_form');
+        exit;
     }
 }

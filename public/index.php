@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 require __DIR__ . '/../src/Database/Connection.php';
 require '../src/Controllers/BlogController.php';
 require '../src/Controllers/LoginController.php';
