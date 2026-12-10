@@ -21,8 +21,8 @@
 <div class="admin">
     <nav class="menu" aria-label="Admin">
         <a href="#">Dashboard</a>
-        <a href="../blog/index.php?action=blog_index" class="active">Posts</a>
-        <a href="../blog/index.php?action=blog_create" aria-current="page">New post</a>
+        <a href="index.php?action=blog_index" class="active">Posts</a>
+        <a href="index.php?action=blog_create" aria-current="page">New post</a>
     </nav>
 
     <main class="content">
@@ -30,7 +30,7 @@
             <h1>Edit post</h1>
         </div>
 
-        <form action="../blog/index.php?id=<?= $post['id'] ?>" class="edit-grid" method="post">
+        <form action="index.php?id=<?= $post['id'] ?>" class="edit-grid" method="post">
             <input type="hidden" name="action"  value="blog_update">
 
             <section class="panel sheet">
@@ -49,7 +49,7 @@
             </aside>
         </form>
 
-        <form method="post" action="../blog/index.php"
+        <form method="post" action="index.php"
               onsubmit="return confirm('Delete this post?')" style="padding-top: 25px;">
             <input type="hidden" name="action" value="blog_destroy">
             <input type="hidden" name="id" value="<?= (int) $post['id'] ?>">
