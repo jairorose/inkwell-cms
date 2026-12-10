@@ -39,8 +39,8 @@ class LoginController
             exit;
         }
 
+        session_regenerate_id(true);
         $_SESSION['user_id'] = $dbUser['id'];
-
         header('Location: index.php?action=auth_dashboard');
         exit;
     }
