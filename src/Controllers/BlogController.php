@@ -83,6 +83,13 @@ class BlogController
 
         $post = $stmt->fetch();
 
+        if ($post === false)
+        {
+            http_response_code(404);
+            // Show 404 page
+            exit;
+        }
+
         require '../views/blog/show.php';
     }
 
@@ -99,6 +106,13 @@ class BlogController
         $stmt->execute();
 
         $post = $stmt->fetch();
+
+        if ($post === false)
+        {
+            http_response_code(404);
+            // Show 404 page
+            exit;
+        }
 
         require '../views/admin/edit.php';
     }
