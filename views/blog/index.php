@@ -37,7 +37,7 @@
                 <a class="card" href="index.php?action=blog_show&id=<?= $post['id'] ?>">
                     <div class="cover c0"></div>
                     <div class="card-text">
-                        <h2><?= $post['title'] ?></h2>
+                        <h2><?= esc($post['title']) ?></h2>
                         <p>Good design starts with leaving things out. What remains gets room to breathe.</p>
                     </div>
                 </a>

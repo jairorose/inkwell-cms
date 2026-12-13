@@ -1,3 +1,11 @@
+<?php
+
+$errors = $_SESSION['errors'] ?? null;
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['errors'], $_SESSION['old']);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,12 +38,19 @@
             <h1>Edit post</h1>
         </div>
 
-        <form action="index.php?id=<?= $post['id'] ?>" class="edit-grid" method="post">
+        <?php if (isset($errors)): ?>
+            <?php foreach($errors as $error): ?>
+                <p class="alert" role="alert"><?= esc($error) ?></p>
+            <?php endforeach; ?>
+        <?php endif; ?>
+
+        <form action="index.php" class="edit-grid" method="post">
             <input type="hidden" name="action"  value="blog_update">
+            <input type="hidden" name="id"  value="<?= $post['id'] ?>">
 
             <section class="panel sheet">
-                <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= $post['title'] ?>" required>
-                <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required><?= $post['content'] ?></textarea>
+                <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= esc($post['title']) ?>" required>
+                <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required><?= esc($post['content']) ?></textarea>
             </section>
 
             <aside class="side">

@@ -40,7 +40,7 @@
                     <div class="row">
                         <div>
                             <a class="title" href="index.php?action=blog_edit&id=<?= $post['id'] ?>">
-                                <?= $post['title'] ?>
+                                <?= esc($post['title']) ?>
                             </a>
                             <div class="actions">
                                 <a class="link" href="index.php?action=blog_edit&id=<?= $post['id'] ?>">Edit</a>
@@ -57,7 +57,7 @@
                             </div> -->
                         </div>
                         <!-- <span class="hide-small">Design</span> -->
-                        <span class="hide-small"><?= $post['created_at'] ?></span>
+                        <span class="hide-small"><?= esc($post['created_at']) ?></span>
                         <span class="badge published">Live</span>
                     </div>
                 <?php endforeach; ?>
