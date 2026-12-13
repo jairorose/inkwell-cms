@@ -40,7 +40,7 @@
                     <div class="row">
                         <div>
                             <a class="title" href="index.php?action=blog_edit&id=<?= $post['id'] ?>">
-                                <?= $post['title'] ?>
+                                <?= esc($post['title']) ?>
                             </a>
                             <div class="actions">
                                 <a class="link" href="index.php?action=blog_edit&id=<?= $post['id'] ?>">Edit</a>

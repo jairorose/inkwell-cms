@@ -34,8 +34,8 @@
             <input type="hidden" name="action"  value="blog_update">
 
             <section class="panel sheet">
-                <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= $post['title'] ?>" required>
-                <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required><?= $post['content'] ?></textarea>
+                <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= esc($post['title']) ?>" required>
+                <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required><?= esc($post['content']) ?></textarea>
             </section>
 
             <aside class="side">
