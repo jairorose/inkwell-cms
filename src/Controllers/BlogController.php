@@ -129,7 +129,7 @@ class BlogController
         if ($errors !== null)
         {
             $_SESSION['errors'] = $errors;
-            $_SESSION['old']   = ['title' => $title, 'content' => $content];
+            $_SESSION['old'] = [ 'title' => $title, 'content' => $content ];
 
             header('Location: index.php?action=blog_create');
             exit;

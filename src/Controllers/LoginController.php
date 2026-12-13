@@ -37,8 +37,17 @@ class LoginController
     {
         Auth::requireQuest();
 
-        $username = $_POST['username'];
-        $password = $_POST['password'];
+        $username = trim($_POST['username'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        $_SESSION['old'] = [ 'username' => $username ]; // For when credentials are incorrect
+
+        if ($username === '' || $password === '')
+        {
+            $_SESSION['errors'] = [ 'Incorrect username or password.' ];
+            header('Location: index.php?action=auth_login_form');
+            exit;
+        }
 
         $pdo = Connection::get()->connect();
 
@@ -52,8 +61,8 @@ class LoginController
 
         if ($dbUser == null || !(password_verify($password, $dbUser['password_hash'])))
         {
-            $error = "Incorrect username or password.";
-            require '../views/admin/login.php';
+            $_SESSION['errors'] = ["Incorrect username or password."];
+            header('Location: index.php?action=auth_login_form');
             exit;
         }
 
