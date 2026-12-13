@@ -40,7 +40,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         </div>
         <?php if (isset($errors)): ?>
             <?php foreach($errors as $error): ?>
-                <p class="alert" role="alert"><?= $error ?></p>
+                <p class="alert" role="alert"><?= esc($error) ?></p>
             <?php endforeach; ?>
         <?php endif; ?>
         <form class="edit-grid" action="index.php" method="post">

@@ -33,7 +33,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         <h1>Log in to Inkwell</h1>
             <?php if (isset($errors)): ?>
                 <?php foreach($errors as $error): ?>
-                    <p class="alert" role="alert"><?= $error ?></p>
+                    <p class="alert" role="alert"><?= esc($error) ?></p>
                 <?php endforeach; ?>
             <?php endif; ?>
         <input class="field" type="text" name="username" value="<?= esc($old['username'] ?? '') ?>" placeholder="Username" aria-label="Username" autocomplete="username" required>
