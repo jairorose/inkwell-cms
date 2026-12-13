@@ -30,8 +30,9 @@
             <h1>Edit post</h1>
         </div>
 
-        <form action="index.php?id=<?= $post['id'] ?>" class="edit-grid" method="post">
+        <form action="index.php" class="edit-grid" method="post">
             <input type="hidden" name="action"  value="blog_update">
+            <input type="hidden" name="id"  value="<?= $post['id'] ?>">
 
             <section class="panel sheet">
                 <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= esc($post['title']) ?>" required>
