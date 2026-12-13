@@ -21,7 +21,7 @@
 
 <main class="public">
     <article class="article">
-        <div class="kicker"><?= $post['created_at'] ?></div>
+        <div class="kicker"><?= esc($post['created_at']) ?></div>
         <h1><?= esc($post['title']) ?></h1>
         <div class="cover c0"></div>
         <div class="post-content"><?= esc($post['content']) ?></div>
