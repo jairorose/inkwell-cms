@@ -1,3 +1,11 @@
+<?php
+
+$errors = $_SESSION['errors'] ?? null;
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['errors'], $_SESSION['old']);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,6 +37,12 @@
         <div class="page-head">
             <h1>Edit post</h1>
         </div>
+
+        <?php if (isset($errors)): ?>
+            <?php foreach($errors as $error): ?>
+                <p class="alert" role="alert"><?= $error ?></p>
+            <?php endforeach; ?>
+        <?php endif; ?>
 
         <form action="index.php" class="edit-grid" method="post">
             <input type="hidden" name="action"  value="blog_update">

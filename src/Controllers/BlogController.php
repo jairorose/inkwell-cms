@@ -28,11 +28,35 @@ class BlogController
     {
         Auth::requireLogin();
 
-        // Step 1: save to database
-        $pdo = Connection::get()->connect();
+        $title = trim($_POST['title'] ?? '');
+        $content = trim($_POST['content'] ?? '');
 
-        $title = $_POST['title'];
-        $content = $_POST['content'];
+        $errors = null;
+
+        if ($title === '')
+        {
+            $errors['title'] = 'Title is required.';
+        }
+        elseif (mb_strlen($title) > 255)
+        {
+            $errors['title'] = 'Title must be 255 characters or less.';
+        }
+
+        if ($content === '')
+        {
+            $errors['content'] = 'Content is required.';
+        }
+
+        if ($errors !== null)
+        {
+            $_SESSION['errors'] = $errors;
+            $_SESSION['old']   = ['title' => $title, 'content' => $content];
+
+            header('Location: index.php?action=blog_create');
+            exit;
+        }
+
+        $pdo = Connection::get()->connect();
 
         $sql = "INSERT INTO posts (title, content) VALUES (:title, :content) RETURNING id";
         $stmt = $pdo->prepare($sql);
@@ -83,10 +107,35 @@ class BlogController
     {
         Auth::requireLogin();
 
-        $pdo = Connection::get()->connect();
+        $title = trim($_POST['title'] ?? '');
+        $content = trim($_POST['content'] ?? '');
 
-        $title = $_POST['title'];
-        $content = $_POST['content'];
+        $errors = null;
+
+        if ($title === '')
+        {
+            $errors['title'] = 'Title is required.';
+        }
+        elseif (mb_strlen($title) > 255)
+        {
+            $errors['title'] = 'Title must be 255 characters or less.';
+        }
+
+        if ($content === '')
+        {
+            $errors['content'] = 'Content is required.';
+        }
+
+        if ($errors !== null)
+        {
+            $_SESSION['errors'] = $errors;
+            $_SESSION['old']   = ['title' => $title, 'content' => $content];
+
+            header('Location: index.php?action=blog_create');
+            exit;
+        }
+
+        $pdo = Connection::get()->connect();
 
         $sql = "UPDATE posts SET title = :title, content = :content WHERE id = :id";
         $stmt = $pdo->prepare($sql);
