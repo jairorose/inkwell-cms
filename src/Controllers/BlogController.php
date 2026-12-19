@@ -7,12 +7,18 @@ class BlogController
 {
     public function index()
     {
-        $pdo = Connection::get()->connect();
+        try
+        {
+            $pdo = db();
+            $sql = "SELECT * FROM posts WHERE published = TRUE ORDER BY created_at DESC";
+            $stmt = $pdo->query($sql);
 
-        $sql = "SELECT * FROM posts WHERE published = TRUE ORDER BY created_at DESC";
-        $stmt = $pdo->query($sql);
-
-        $posts = $stmt->fetchAll();
+            $posts = $stmt->fetchAll();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         require '../views/blog/index.php';
     }
@@ -58,17 +64,24 @@ class BlogController
             exit;
         }
 
-        $pdo = Connection::get()->connect();
+        try
+        {
+            $pdo = db();
 
-        $sql = "INSERT INTO posts (title, content, published) VALUES (:title, :content, :published) RETURNING id";
-        $stmt = $pdo->prepare($sql);
+            $sql = "INSERT INTO posts (title, content, published) VALUES (:title, :content, :published) RETURNING id";
+            $stmt = $pdo->prepare($sql);
 
-        $stmt->bindValue(':title', $title);
-        $stmt->bindValue(':content', $content);
-        $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
-        $stmt->execute();
+            $stmt->bindValue(':title', $title);
+            $stmt->bindValue(':content', $content);
+            $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
+            $stmt->execute();
 
-        $id = (int) $stmt->fetchColumn();
+            $id = (int) $stmt->fetchColumn();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         if ($published)
         {
@@ -83,22 +96,24 @@ class BlogController
 
     public function show(int $id)
     {
-        $pdo = Connection::get()->connect();
-
-        $sql = "SELECT * FROM posts WHERE id = :id AND published = TRUE";
-        $stmt = $pdo->prepare($sql);
-
-        $stmt->bindValue(':id', $id);
-        $stmt->execute();
-
-        $post = $stmt->fetch();
-
-        if ($post === false)
+        try
         {
-            http_response_code(404);
-            // Show 404 page
-            exit;
+            $pdo = db();
+
+            $sql = "SELECT * FROM posts WHERE id = :id AND published = TRUE";
+            $stmt = $pdo->prepare($sql);
+
+            $stmt->bindValue(':id', $id);
+            $stmt->execute();
+
+            $post = $stmt->fetch();
         }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
+
+        if ($post === false) not_found();
 
         require '../views/blog/show.php';
     }
@@ -107,21 +122,26 @@ class BlogController
     {
         Auth::requireLogin();
 
-        $pdo = Connection::get()->connect();
+        try
+        {
+            $pdo = db();
 
-        $sql = "SELECT * FROM posts WHERE id = :id";
-        $stmt = $pdo->prepare($sql);
+            $sql = "SELECT * FROM posts WHERE id = :id";
+            $stmt = $pdo->prepare($sql);
 
-        $stmt->bindValue(':id', $id);
-        $stmt->execute();
+            $stmt->bindValue(':id', $id);
+            $stmt->execute();
 
-        $post = $stmt->fetch();
+            $post = $stmt->fetch();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         if ($post === false)
         {
-            http_response_code(404);
-            // Show 404 page
-            exit;
+            not_found();
         }
 
         require '../views/admin/edit.php';
@@ -161,16 +181,23 @@ class BlogController
             exit;
         }
 
-        $pdo = Connection::get()->connect();
+        try
+        {
+            $pdo = db();
 
-        $sql = "UPDATE posts SET title = :title, content = :content, published = :published WHERE id = :id";
-        $stmt = $pdo->prepare($sql);
+            $sql = "UPDATE posts SET title = :title, content = :content, published = :published WHERE id = :id";
+            $stmt = $pdo->prepare($sql);
 
-        $stmt->bindValue(':title', $title);
-        $stmt->bindValue(':content', $content);
-        $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
-        $stmt->bindValue(':id', $id);
-        $stmt->execute();
+            $stmt->bindValue(':title', $title);
+            $stmt->bindValue(':content', $content);
+            $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
+            $stmt->bindValue(':id', $id);
+            $stmt->execute();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         if ($published)
         {
@@ -188,13 +215,20 @@ class BlogController
         Auth::requireLogin();
         csrf_check();
 
-        $pdo = Connection::get()->connect();
+        try
+        {
+            $pdo = db();
 
-        $sql = "DELETE FROM posts WHERE id = :id";
-        $stmt = $pdo->prepare($sql);
+            $sql = "DELETE FROM posts WHERE id = :id";
+            $stmt = $pdo->prepare($sql);
 
-        $stmt->bindValue(':id', $id);
-        $stmt->execute();
+            $stmt->bindValue(':id', $id);
+            $stmt->execute();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         header("Location: index.php?action=auth_show_posts");
         exit;

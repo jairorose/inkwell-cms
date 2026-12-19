@@ -23,12 +23,19 @@ class LoginController
     {
         Auth::requireLogin();
 
-        $pdo = Connection::get()->connect();
+        try
+        {
+            $pdo = db();
 
-        $sql = "SELECT * FROM posts ORDER BY created_at DESC";
-        $stmt = $pdo->query($sql);
+            $sql = "SELECT * FROM posts ORDER BY created_at DESC";
+            $stmt = $pdo->query($sql);
 
-        $posts = $stmt->fetchAll();
+            $posts = $stmt->fetchAll();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         require '../views/admin/posts.php';
     }
@@ -50,15 +57,22 @@ class LoginController
             exit;
         }
 
-        $pdo = Connection::get()->connect();
+        try
+        {
+            $pdo = db();
 
-        $sql = "SELECT * FROM users WHERE username = :username";
-        $stmt = $pdo->prepare($sql);
+            $sql = "SELECT * FROM users WHERE username = :username";
+            $stmt = $pdo->prepare($sql);
 
-        $stmt->bindValue(':username', $username);
-        $stmt->execute();
+            $stmt->bindValue(':username', $username);
+            $stmt->execute();
 
-        $dbUser = $stmt->fetch();
+            $dbUser = $stmt->fetch();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         if ($dbUser == null || !(password_verify($password, $dbUser['password_hash'])))
         {
