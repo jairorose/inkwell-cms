@@ -9,7 +9,7 @@ class BlogController
     {
         $pdo = Connection::get()->connect();
 
-        $sql = "SELECT * FROM posts ORDER BY created_at DESC";
+        $sql = "SELECT * FROM posts WHERE published = TRUE ORDER BY created_at DESC";
         $stmt = $pdo->query($sql);
 
         $posts = $stmt->fetchAll();
@@ -31,6 +31,7 @@ class BlogController
 
         $title = trim($_POST['title'] ?? '');
         $content = trim($_POST['content'] ?? '');
+        $published = ($_POST['status'] ?? '') === 'published';
 
         $errors = null;
 
@@ -59,16 +60,24 @@ class BlogController
 
         $pdo = Connection::get()->connect();
 
-        $sql = "INSERT INTO posts (title, content) VALUES (:title, :content) RETURNING id";
+        $sql = "INSERT INTO posts (title, content, published) VALUES (:title, :content, :published) RETURNING id";
         $stmt = $pdo->prepare($sql);
 
         $stmt->bindValue(':title', $title);
         $stmt->bindValue(':content', $content);
+        $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
         $stmt->execute();
 
         $id = (int) $stmt->fetchColumn();
 
-        header("Location: index.php?action=blog_show&id=$id");
+        if ($published)
+        {
+            header("Location: index.php?action=blog_show&id=$id");
+        }
+        else
+        {
+            header('Location: index.php?action=auth_show_posts');
+        }
         exit;
     }
 
@@ -76,7 +85,7 @@ class BlogController
     {
         $pdo = Connection::get()->connect();
 
-        $sql = "SELECT * FROM posts WHERE id = :id";
+        $sql = "SELECT * FROM posts WHERE id = :id AND published = TRUE";
         $stmt = $pdo->prepare($sql);
 
         $stmt->bindValue(':id', $id);
@@ -125,6 +134,7 @@ class BlogController
 
         $title = trim($_POST['title'] ?? '');
         $content = trim($_POST['content'] ?? '');
+        $published = ($_POST['status'] ?? '') === 'published';
 
         $errors = null;
 
@@ -153,15 +163,23 @@ class BlogController
 
         $pdo = Connection::get()->connect();
 
-        $sql = "UPDATE posts SET title = :title, content = :content WHERE id = :id";
+        $sql = "UPDATE posts SET title = :title, content = :content, published = :published WHERE id = :id";
         $stmt = $pdo->prepare($sql);
 
         $stmt->bindValue(':title', $title);
         $stmt->bindValue(':content', $content);
+        $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
         $stmt->bindValue(':id', $id);
         $stmt->execute();
 
-        header("Location: index.php?action=blog_show&id=$id");
+        if ($published)
+        {
+            header("Location: index.php?action=blog_show&id=$id");
+        }
+        else
+        {
+            header('Location: index.php?action=auth_show_posts');
+        }
         exit;
     }
 

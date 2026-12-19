@@ -63,7 +63,9 @@
                         </div>
                         <!-- <span class="hide-small">Design</span> -->
                         <span class="hide-small"><?= esc($post['created_at']) ?></span>
-                        <span class="badge published">Live</span>
+                        <span class="badge <?= $post['published'] ? 'published' : 'draft' ?>">
+                            <?= $post['published'] ? 'Live' : 'Draft' ?>
+                        </span>
                     </div>
                 <?php endforeach; ?>
         </div>
