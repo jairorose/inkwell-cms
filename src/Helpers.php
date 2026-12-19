@@ -39,3 +39,34 @@ function csrf_check(): void
         exit('Invalid CSRF token.');
     }
 }
+
+/**
+ * Shared PDO connection.
+ */
+function db(): PDO
+{
+    return \Database\Connection::get()->connect();
+}
+
+/**
+ * Log exception on the server and send the user to a generic error page.
+ */
+function fail(Throwable $e): never
+{
+    error_log((string) $e);
+
+    http_response_code(500);
+    require __DIR__ . '/../views/errors/500.php';
+    exit;
+}
+
+/**
+ * Send 404 a response and page then stops.
+ */
+function not_found(): never
+{
+    http_response_code(404);
+    require __DIR__ . '/../views/errors/404.php';
+    exit;
+}
+
