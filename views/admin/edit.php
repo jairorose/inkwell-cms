@@ -63,6 +63,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
                     <h2>Publish</h2>
                     <div class="buttons">
                         <button type="submit" class="btn primary" name="status" value="published">Publish</button>
+                        <button type="submit" class="btn secondary" name="status" value="draft">Save draft</button>
                     </div>
                 </div>
 
