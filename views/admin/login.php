@@ -29,6 +29,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 <main>
     <form class="login" action="index.php" method="post">
         <input type="hidden" name="action" value="auth_login">
+        <?= csrf_field(); ?>
 
         <h1>Log in to Inkwell</h1>
             <?php if (isset($errors)): ?>

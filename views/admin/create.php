@@ -23,7 +23,11 @@ unset($_SESSION['errors'], $_SESSION['old']);
     <nav class="topbar-inner" aria-label="Main">
         <a class="brand" href="index.php?action=auth_dashboard">InkWell Admin</a>
         <a href="index.php">View site</a>
-        <a href="index.php?action=auth_logout">Log out</a>
+        <form class="inline-form" action="index.php" method="post">
+            <input type="hidden" name="action" value="auth_logout">
+            <?= csrf_field(); ?>
+            <button type="submit" class="link">Log out</button>
+        </form>
     </nav>
 </header>
 
@@ -45,6 +49,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         <?php endif; ?>
         <form class="edit-grid" action="index.php" method="post">
             <input type="hidden" name="action" value="blog_store">
+            <?= csrf_field(); ?>
 
             <section class="panel sheet">
                 <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= esc($old->title ?? '') ?>" required>

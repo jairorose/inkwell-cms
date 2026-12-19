@@ -36,6 +36,7 @@ class LoginController
     public function login()
     {
         Auth::requireQuest();
+        csrf_check();
 
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
@@ -74,6 +75,9 @@ class LoginController
 
     public function logout()
     {
+        Auth::requireLogin();
+        csrf_check();
+
         $_SESSION = [];
         session_destroy();
         header('Location: index.php?action=auth_login_form');

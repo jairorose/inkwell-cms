@@ -18,7 +18,11 @@
         <?php if (!isset($_SESSION['user_id'])): ?>
             <a href="index.php?action=auth_login_form">Log in</a>
         <?php else: ?>
-            <a href="index.php?action=auth_logout">Log out</a>
+            <form class="inline-form" action="index.php" method="post">
+                <input type="hidden" name="action" value="auth_logout">
+                <?= csrf_field(); ?>
+                <button type="submit" class="link">Log out</button>
+            </form>
         <?php endif; ?>
     </nav>
 </header>

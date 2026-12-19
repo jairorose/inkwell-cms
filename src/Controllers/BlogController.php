@@ -27,6 +27,7 @@ class BlogController
     public function store()
     {
         Auth::requireLogin();
+        csrf_check();
 
         $title = trim($_POST['title'] ?? '');
         $content = trim($_POST['content'] ?? '');
@@ -120,6 +121,7 @@ class BlogController
     public function update(int $id)
     {
         Auth::requireLogin();
+        csrf_check();
 
         $title = trim($_POST['title'] ?? '');
         $content = trim($_POST['content'] ?? '');
@@ -166,6 +168,7 @@ class BlogController
     public function destroy(int $id)
     {
         Auth::requireLogin();
+        csrf_check();
 
         $pdo = Connection::get()->connect();
 
