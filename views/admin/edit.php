@@ -47,6 +47,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         <form action="index.php" class="edit-grid" method="post">
             <input type="hidden" name="action"  value="blog_update">
             <input type="hidden" name="id"  value="<?= $post['id'] ?>">
+            <?= csrf_field(); ?>
 
             <section class="panel sheet">
                 <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= esc($post['title']) ?>" required>
@@ -68,6 +69,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
               onsubmit="return confirm('Delete this post?')" style="padding-top: 25px;">
             <input type="hidden" name="action" value="blog_destroy">
             <input type="hidden" name="id" value="<?= (int) $post['id'] ?>">
+            <?= csrf_field(); ?>
             <button type="submit" class="btn danger">Delete</button>
         </form>
     </main>

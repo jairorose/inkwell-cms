@@ -45,6 +45,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         <?php endif; ?>
         <form class="edit-grid" action="index.php" method="post">
             <input type="hidden" name="action" value="blog_store">
+            <?= csrf_field(); ?>
 
             <section class="panel sheet">
                 <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title" value="<?= esc($old->title ?? '') ?>" required>
