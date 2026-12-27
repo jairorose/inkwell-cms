@@ -4,11 +4,21 @@ namespace Database;
 
 class Connection
 {
-    private static $connection;
+    private static ?\PDO $pdo = null;
 
-    public function connect()
+    public static function get(): \PDO
     {
-        $parameters = parse_ini_file("database.ini");
+        if (static::$pdo === null)
+        {
+            static::$pdo = static::connect();
+        }
+
+        return static::$pdo;
+    }
+
+    private static function connect(): \PDO
+    {
+        $parameters = parse_ini_file(__DIR__ . '/database.ini');
 
         if ($parameters === false)
         {
@@ -26,15 +36,5 @@ class Connection
         $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
         return $pdo;
-    }
-
-    public static function get()
-    {
-        if (null === static::$connection)
-        {
-            static::$connection = new static();
-        }
-
-        return static::$connection;
     }
 }

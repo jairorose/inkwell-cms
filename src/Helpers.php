@@ -45,7 +45,7 @@ function csrf_check(): void
  */
 function db(): PDO
 {
-    return \Database\Connection::get()->connect();
+    return \Database\Connection::get();
 }
 
 /**

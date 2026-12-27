@@ -1,7 +1,10 @@
 <?php
 
-use Database\Connection as Connection;
+namespace Controllers;
+
 use Controllers\Auth as Auth;
+use PDO;
+use PDOException;
 
 class BlogController
 {
@@ -59,7 +62,7 @@ class BlogController
             fail($e);
         }
 
-        require '../views/blog/index.php';
+        require __DIR__ . '/../../views/blog/index.php';
     }
 
     public function create()
@@ -78,7 +81,7 @@ class BlogController
             fail($e);
         }
 
-        require '../views/admin/create.php';
+        require __DIR__ . '/../../views/admin/create.php';
     }
 
     public function store()
@@ -168,7 +171,7 @@ class BlogController
 
         if ($post === false) not_found();
 
-        require '../views/blog/show.php';
+        require __DIR__ . '/../../views/blog/show.php';
     }
 
     public function edit(int $id)
@@ -211,7 +214,7 @@ class BlogController
 
         $selectedTagIds = post_tag_ids($id);
 
-        require '../views/admin/edit.php';
+        require __DIR__ . '/../../views/admin/edit.php';
     }
 
     public function update(int $id)
