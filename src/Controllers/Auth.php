@@ -13,7 +13,7 @@ class Auth
         }
     }
 
-    public static function requireQuest(): void
+    public static function requireGuest(): void
     {
         if (isset($_SESSION['user_id']))
         {
