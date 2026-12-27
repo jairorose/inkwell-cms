@@ -34,7 +34,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 <div class="admin">
     <nav class="menu" aria-label="Admin">
         <a href="index.php?action=auth_dashboard">Dashboard</a>
-        <a href="#">Posts</a>
+        <a href="index.php?action=auth_show_posts">Posts</a>
         <a href="index.php?action=blog_create" class="active" aria-current="page">New post</a>
         <a href="index.php?action=tag_index">Tags</a>
     </nav>

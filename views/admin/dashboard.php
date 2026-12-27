@@ -13,7 +13,7 @@
 <!-- PHP: check the session here, then include the admin header and menu -->
 <header class="topbar wide">
     <nav class="topbar-inner" aria-label="Main">
-        <a class="brand" href="">Inkwell Admin</a>
+        <a class="brand" href="index.php?action=auth_dashboard">Inkwell Admin</a>
         <a href="index.php">View site</a>
         <form class="inline-form" action="index.php" method="post">
             <input type="hidden" name="action" value="auth_logout">
@@ -38,9 +38,9 @@
         </div>
 
         <div class="stats">
-            <div class="panel stat"><strong>3</strong><span>Posts</span></div>
-            <div class="panel stat"><strong>2</strong><span>Published</span></div>
-            <div class="panel stat"><strong>1</strong><span>Drafts</span></div>
+            <div class="panel stat"><strong><?= $postCount ?></strong><span>Posts</span></div>
+            <div class="panel stat"><strong><?= $publishedCount ?></strong><span>Published</span></div>
+            <div class="panel stat"><strong><?= $draftCount ?></strong><span>Drafts</span></div>
             <div class="panel stat"><strong><?= $tagCount ?></strong><span>Tags</span></div>
         </div>
     </main>
