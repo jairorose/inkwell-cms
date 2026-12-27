@@ -139,6 +139,55 @@
     padding: 11px;
 }
 
+/* Tag filter */
+.card .tags {
+    margin-top: 14px;
+}
+
+.article .tags {
+    margin-bottom: 24px;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 22px 32px;
+}
+
+.filter a {
+    padding: 6px 16px;
+    border-radius: 980px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.filter a:hover {
+    background: #dedee3;
+}
+
+.filter a[aria-current] {
+    background: var(--accent);
+    color: #fff;
+}
+
+.tag {
+    text-decoration: none;
+}
+
+a.tag:hover {
+    background: #dedee3;
+}
+
+.public .empty {
+    padding-bottom: 96px;
+}
+
 @media (max-width: 720px) {
     .card:first-child .cover,
     .article .cover {

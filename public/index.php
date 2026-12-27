@@ -19,9 +19,11 @@ require __DIR__ . '/../src/Controllers/Auth.php';
 require __DIR__ . '/../src/Helpers.php';
 require '../src/Controllers/BlogController.php';
 require '../src/Controllers/LoginController.php';
+require '../src/Controllers/TagController.php';
 
 $blog = new BlogController();
 $auth = new LoginController();
+$tag = new TagController();
 
 $action = $_POST['action'] ?? $_GET['action'] ?? 'blog_index';
 $id = $_POST['id'] ?? $_GET['id'] ?? null;
@@ -40,6 +42,12 @@ match ($action)
     'auth_show_posts' => $auth->showPosts(),
     'auth_login' => $auth->login(),
     'auth_logout' => $auth->logout(),
+    'tag_index' => $tag->index(),
+    'tag_create' => $tag->create(),
+    'tag_store' => $tag->store(),
+    'tag_edit' => $tag->edit((int)$id),
+    'tag_update' => $tag->update((int)$id),
+    'tag_destroy' => $tag->destroy((int)$id),
     default => $blog->index()
 }
 

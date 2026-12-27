@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>New post - InkWell</title>
+    <title>Edit tag - InkWell</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/admin.css">
@@ -27,22 +27,40 @@
     </nav>
 </header>
 
-<div class="panel box">
-    <h1>New tag</h1>
+<div class="admin">
+    <nav class="menu" aria-label="Admin">
+        <a href="index.php?action=auth_dashboard">Dashboard</a>
+        <a href="index.php?action=auth_show_posts">Posts</a>
+        <a href="index.php?action=blog_create">New post</a>
+        <a href="index.php?action=tag_index" class="active" aria-current="page">Tags</a>
+    </nav>
 
-    <?php if (isset($errors)): ?>
-        <?php foreach ($errors as $error): ?>
-            <p class="error"><?= esc($error) ?></p>
-        <?php endforeach; ?>
-    <?php endif; ?>
+    <main class="content">
+        <div class="page-head">
+            <h1>Edit tag</h1>
+        </div>
 
-    <form method="POST" action="index.php?action=tag_store">
-        <?= csrf_field() ?>
-        <input type="hidden" name="action" value="tag_store">
+        <?php if (isset($errors)): ?>
+            <?php foreach ($errors as $error): ?>
+                <p class="alert" role="alert"><?= esc($error) ?></p>
+            <?php endforeach; ?>
+        <?php endif; ?>
 
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="<?= esc($old['name'] ?? '') ?>" maxlength="50" required>
+        <form class="panel form-panel" action="index.php" method="post">
+            <input type="hidden" name="action" value="tag_update">
+            <input type="hidden" name="id" value="<?= $tag['id'] ?>">
+            <?= csrf_field(); ?>
 
-        <button type="submit">Save</button>
-    </form>
+            <label class="label" for="name">Name</label>
+            <input class="field" id="name" type="text" name="name" placeholder="Design"
+                   value="<?= esc($old['name'] ?? $tag['name']) ?>" maxlength="50" required>
+
+            <div class="buttons">
+                <button type="submit" class="btn primary">Save tag</button>
+                <a class="btn secondary" href="index.php?action=tag_index">Cancel</a>
+            </div>
+        </form>
+    </main>
 </div>
+</body>
+</html>

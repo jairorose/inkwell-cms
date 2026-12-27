@@ -28,6 +28,7 @@
         <a href="index.php?action=auth_dashboard" class="active" aria-current="page">Dashboard</a>
         <a href="index.php?action=auth_show_posts">Posts</a>
         <a href="index.php?action=blog_create">New post</a>
+        <a href="index.php?action=tag_index">Tags</a>
     </nav>
 
     <main class="content">
@@ -40,6 +41,7 @@
             <div class="panel stat"><strong>3</strong><span>Posts</span></div>
             <div class="panel stat"><strong>2</strong><span>Published</span></div>
             <div class="panel stat"><strong>1</strong><span>Drafts</span></div>
+            <div class="panel stat"><strong><?= $tagCount ?></strong><span>Tags</span></div>
         </div>
     </main>
 </div>

@@ -28,7 +28,7 @@
         <a href="index.php?action=auth_dashboard">Dashboard</a>
         <a href="index.php?action=auth_dashboard" class="active" aria-current="page">Posts</a>
         <a href="index.php?action=blog_create">New post</a>
-        <a href="#">Tags</a>
+        <a href="index.php?action=tag_index">Tags</a>
     </nav>
 
     <main class="content">
