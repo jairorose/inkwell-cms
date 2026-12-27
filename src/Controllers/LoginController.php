@@ -8,7 +8,7 @@ class LoginController
 {
     public function loginForm()
     {
-        Auth::requireQuest();
+        Auth::requireGuest();
 
         require __DIR__ . '/../../views/admin/login.php';
     }
@@ -78,7 +78,7 @@ class LoginController
 
     public function login()
     {
-        Auth::requireQuest();
+        Auth::requireGuest();
         csrf_check();
 
         $username = trim($_POST['username'] ?? '');

@@ -76,7 +76,7 @@ inkwell/
 │   ├── Controllers/
 │   ├── Database/            # Connection.php
 │   └── Helpers.php
-├── views/                   # blog/, admin/, errors/
+├── views/                   # blog/, admin/, errors/, partials/
 ├── database.ini.example
 └── .gitignore
 ```
