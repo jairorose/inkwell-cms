@@ -23,9 +23,10 @@ require __DIR__ . '/../partials/header.php';
                     <div class="actions">
                         <a class="link" href="index.php?action=blog_edit&id=<?= $post['id'] ?>">Edit</a>
                         <a class="link" href="index.php?action=blog_show&id=<?= $post['id'] ?>">View</a>
-                        <form class="delete-form" action="index.php?action=blog_destroy&id=<?= $post['id'] ?>"
-                              method="post" onsubmit="return confirm('Delete this post?')">
+                        <form class="delete-form" action="index.php" method="post"
+                              data-confirm="Delete this post?">
                             <?= csrf_field(); ?>
+                            <input type="hidden" name="action" value="blog_destroy">
                             <input type="hidden" name="id" value="<?= $post['id'] ?>">
                             <button type="submit" class="link red">Delete</button>
                         </form>

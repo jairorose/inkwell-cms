@@ -71,6 +71,18 @@ function not_found(): never
 }
 
 /**
+ * Send 405 a response and page then stops.
+ * Used when a state-changing action is opened with a GET request.
+ */
+function method_not_allowed(): never
+{
+    http_response_code(405);
+    header('Allow: POST');
+    require __DIR__ . '/../views/errors/405.php';
+    exit;
+}
+
+/**
  * Get the ids of the tags attached to a post.
  */
 function post_tag_ids(int $postId): array
@@ -194,5 +206,28 @@ function slug_exists(string $slug, int $ignoreId = 0): bool
     catch (PDOException $e)
     {
         fail($e);
+    }
+}
+
+/**
+ * Log the user out when they have been inactive for too long.
+ */
+function session_enforce_timeout(): void
+{
+    $timeout = 30 * 60; // 30 minutes
+
+    if (isset($_SESSION['user_id']) && isset($_SESSION['last_activity'])
+        && time() - $_SESSION['last_activity'] > $timeout)
+    {
+        $_SESSION = [];
+        session_destroy();
+        session_start();
+
+        return;
+    }
+
+    if (isset($_SESSION['user_id']))
+    {
+        $_SESSION['last_activity'] = time();
     }
 }
