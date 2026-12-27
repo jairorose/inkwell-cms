@@ -125,3 +125,26 @@ function save_post_tags(int $postId, array $tagIds): void
         fail($e);
     }
 }
+
+/**
+ * Shorten a post's content to a short teaser for the blog overview.
+ */
+function excerpt(string $content, int $maxLength = 100): string
+{
+    $text = trim(preg_replace('/\s+/', ' ', $content));
+
+    if (mb_strlen($text) <= $maxLength)
+    {
+        return $text;
+    }
+
+    $short = mb_substr($text, 0, $maxLength);
+    $lastSpace = mb_strrpos($short, ' ');
+
+    if ($lastSpace !== false)
+    {
+        $short = mb_substr($short, 0, $lastSpace);
+    }
+
+    return $short . '…';
+}

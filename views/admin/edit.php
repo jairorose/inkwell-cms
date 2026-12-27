@@ -20,8 +20,8 @@ unset($_SESSION['errors'], $_SESSION['old']);
 <body>
 <header class="topbar wide">
     <nav class="topbar-inner" aria-label="Main">
-        <a class="brand" href="#">Inkwell</a>
-        <a href="#">View site</a>
+        <a class="brand" href="index.php?action=auth_dashboard">Inkwell Admin</a>
+        <a href="index.php">View site</a>
         <form class="inline-form" action="index.php" method="post">
             <input type="hidden" name="action" value="auth_logout">
             <?= csrf_field(); ?>
@@ -32,7 +32,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 
 <div class="admin">
     <nav class="menu" aria-label="Admin">
-        <a href="#">Dashboard</a>
+        <a href="index.php?action=auth_dashboard">Dashboard</a>
         <a href="index.php?action=auth_show_posts" class="active">Posts</a>
         <a href="index.php?action=blog_create" aria-current="page">New post</a>
         <a href="index.php?action=tag_index">Tags</a>

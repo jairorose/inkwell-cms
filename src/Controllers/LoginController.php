@@ -19,6 +19,28 @@ class LoginController
         try
         {
             $pdo = db();
+
+            $sql = "SELECT published, COUNT(*) AS post_count FROM posts GROUP BY published";
+            $stmt = $pdo->query($sql);
+
+            $postCount = 0;
+            $publishedCount = 0;
+            $draftCount = 0;
+
+            foreach ($stmt->fetchAll() as $row)
+            {
+                $postCount += (int) $row['post_count'];
+
+                if ($row['published'])
+                {
+                    $publishedCount = (int) $row['post_count'];
+                }
+                else
+                {
+                    $draftCount = (int) $row['post_count'];
+                }
+            }
+
             $sql = "SELECT COUNT(*) FROM tags";
             $stmt = $pdo->query($sql);
 
