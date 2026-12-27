@@ -25,7 +25,7 @@ Inkwell is a small blog CMS written in object-oriented PHP (MVC), backed by a Po
 1. Clone the repository:
 
    ```bash
-   git clone <repo-url> inkwell
+   git clone https://github.com/jairorose/inkwell-cms.git inkwell
    cd inkwell
    ```
 
