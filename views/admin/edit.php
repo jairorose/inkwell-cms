@@ -22,13 +22,13 @@ require __DIR__ . '/../partials/header.php';
 
     <form class="edit-grid" action="index.php" method="post">
         <input type="hidden" name="action" value="blog_update">
-        <input type="hidden" name="id" value="<?= $post['id'] ?>">
+        <input type="hidden" name="id" value="<?= $post->id ?>">
         <?= csrf_field(); ?>
 
         <section class="panel sheet">
             <input class="title-input" type="text" name="title" placeholder="Title" aria-label="Title"
-                   value="<?= esc($old['title'] ?? $post['title']) ?>" required>
-            <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required><?= esc($old['content'] ?? $post['content']) ?></textarea>
+                   value="<?= esc($old['title'] ?? $post->title) ?>" required>
+            <textarea class="content-input" name="content" placeholder="Start writing…" aria-label="Content" required><?= esc($old['content'] ?? $post->content) ?></textarea>
         </section>
 
         <aside class="side">
@@ -46,7 +46,7 @@ require __DIR__ . '/../partials/header.php';
 
     <form class="delete-post" method="post" action="index.php" data-confirm="Delete this post?">
         <input type="hidden" name="action" value="blog_destroy">
-        <input type="hidden" name="id" value="<?= (int) $post['id'] ?>">
+        <input type="hidden" name="id" value="<?= $post->id ?>">
         <?= csrf_field(); ?>
         <button type="submit" class="btn danger">Delete</button>
     </form>

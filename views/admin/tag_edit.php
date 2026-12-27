@@ -22,12 +22,12 @@ require __DIR__ . '/../partials/header.php';
 
     <form class="panel form-panel" action="index.php" method="post">
         <input type="hidden" name="action" value="tag_update">
-        <input type="hidden" name="id" value="<?= $tag['id'] ?>">
+        <input type="hidden" name="id" value="<?= $tag->id ?>">
         <?= csrf_field(); ?>
 
         <label class="label" for="name">Name</label>
         <input class="field" id="name" type="text" name="name" placeholder="Design"
-               value="<?= esc($old['name'] ?? $tag['name']) ?>" maxlength="50" required>
+               value="<?= esc($old['name'] ?? $tag->name) ?>" maxlength="50" required>
 
         <div class="buttons">
             <button type="submit" class="btn primary">Save tag</button>

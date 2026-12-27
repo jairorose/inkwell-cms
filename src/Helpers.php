@@ -41,14 +41,6 @@ function csrf_check(): void
 }
 
 /**
- * Shared PDO connection.
- */
-function db(): PDO
-{
-    return \Database\Connection::get();
-}
-
-/**
  * Log exception on the server and send the user to a generic error page.
  */
 function fail(Throwable $e): never
@@ -83,62 +75,6 @@ function method_not_allowed(): never
 }
 
 /**
- * Get the ids of the tags attached to a post.
- */
-function post_tag_ids(int $postId): array
-{
-    try
-    {
-        $pdo = db();
-        $sql = "SELECT tag_id FROM posts_tags WHERE post_id = :post_id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':post_id', $postId, PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_COLUMN);
-    }
-    catch (PDOException $e)
-    {
-        fail($e);
-    }
-}
-
-/**
- * Replace the tags of a post with the submitted selection.
- */
-function save_post_tags(int $postId, array $tagIds): void
-{
-    $tagIds = array_unique(array_map('intval', $tagIds));
-
-    $pdo = db();
-    $pdo->beginTransaction();
-
-    try
-    {
-        $sql = "DELETE FROM posts_tags WHERE post_id = :post_id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':post_id', $postId, PDO::PARAM_INT);
-        $stmt->execute();
-
-        $sql = "INSERT INTO posts_tags (post_id, tag_id) VALUES (:post_id, :tag_id)";
-        $stmt = $pdo->prepare($sql);
-
-        foreach ($tagIds as $tagId)
-        {
-            $stmt->bindValue(':post_id', $postId, PDO::PARAM_INT);
-            $stmt->bindValue(':tag_id', $tagId, PDO::PARAM_INT);
-            $stmt->execute();
-        }
-
-        $pdo->commit();
-    }
-    catch (PDOException $e)
-    {
-        $pdo->rollBack();
-        fail($e);
-    }
-}
-
-/**
  * Shorten a post's content to a short teaser for the blog overview.
  */
 function excerpt(string $content, int $maxLength = 100): string
@@ -159,54 +95,6 @@ function excerpt(string $content, int $maxLength = 100): string
     }
 
     return $short . '…';
-}
-
-/**
- * Turn a title into a URL-friendly slug.
- */
-function unique_slug(string $title, int $ignoreId = 0): string
-{
-    $base = strtolower(trim($title));
-    $base = trim(preg_replace('/[^a-z0-9]+/', '-', $base), '-');
-    $base = substr($base, 0, 200);
-
-    if ($base === '')
-    {
-        $base = 'post';
-    }
-
-    $slug = $base;
-    $suffix = 2;
-
-    while (slug_exists($slug, $ignoreId))
-    {
-        $slug = $base . '-' . $suffix;
-        $suffix++;
-    }
-
-    return $slug;
-}
-
-/**
- * Check whether another post already uses this slug.
- */
-function slug_exists(string $slug, int $ignoreId = 0): bool
-{
-    try
-    {
-        $pdo = db();
-        $sql = "SELECT COUNT(*) FROM posts WHERE slug = :slug AND id != :id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':slug', $slug);
-        $stmt->bindValue(':id', $ignoreId, PDO::PARAM_INT);
-        $stmt->execute();
-
-        return $stmt->fetchColumn() > 0;
-    }
-    catch (PDOException $e)
-    {
-        fail($e);
-    }
 }
 
 /**

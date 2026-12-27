@@ -9,8 +9,8 @@
         <div class="tag-picker">
             <?php foreach ($tags as $tag): ?>
                 <label class="tag-option">
-                    <input type="checkbox" name="tags[]" value="<?= esc($tag['id']) ?>"<?= in_array($tag['id'], $selectedTagIds) ? ' checked' : '' ?>>
-                    <span><?= esc($tag['name']) ?></span>
+                    <input type="checkbox" name="tags[]" value="<?= $tag->id ?>"<?= in_array($tag->id, $selectedTagIds, true) ? ' checked' : '' ?>>
+                    <span><?= esc($tag->name) ?></span>
                 </label>
             <?php endforeach; ?>
         </div>
