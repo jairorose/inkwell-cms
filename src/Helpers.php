@@ -70,3 +70,58 @@ function not_found(): never
     exit;
 }
 
+/**
+ * Get the ids of the tags attached to a post.
+ */
+function post_tag_ids(int $postId): array
+{
+    try
+    {
+        $pdo = db();
+        $sql = "SELECT tag_id FROM posts_tags WHERE post_id = :post_id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':post_id', $postId, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+    }
+    catch (PDOException $e)
+    {
+        fail($e);
+    }
+}
+
+/**
+ * Replace the tags of a post with the submitted selection.
+ */
+function save_post_tags(int $postId, array $tagIds): void
+{
+    $tagIds = array_unique(array_map('intval', $tagIds));
+
+    $pdo = db();
+    $pdo->beginTransaction();
+
+    try
+    {
+        $sql = "DELETE FROM posts_tags WHERE post_id = :post_id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':post_id', $postId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $sql = "INSERT INTO posts_tags (post_id, tag_id) VALUES (:post_id, :tag_id)";
+        $stmt = $pdo->prepare($sql);
+
+        foreach ($tagIds as $tagId)
+        {
+            $stmt->bindValue(':post_id', $postId, PDO::PARAM_INT);
+            $stmt->bindValue(':tag_id', $tagId, PDO::PARAM_INT);
+            $stmt->execute();
+        }
+
+        $pdo->commit();
+    }
+    catch (PDOException $e)
+    {
+        $pdo->rollBack();
+        fail($e);
+    }
+}

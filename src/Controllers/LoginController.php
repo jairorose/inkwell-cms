@@ -16,6 +16,19 @@ class LoginController
     {
         Auth::requireLogin();
 
+        try
+        {
+            $pdo = db();
+            $sql = "SELECT COUNT(*) FROM tags";
+            $stmt = $pdo->query($sql);
+
+            $tagCount = (int) $stmt->fetchColumn();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
+
         require '../views/admin/dashboard.php';
     }
 

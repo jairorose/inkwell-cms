@@ -35,6 +35,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         <a href="#">Dashboard</a>
         <a href="index.php?action=auth_show_posts" class="active">Posts</a>
         <a href="index.php?action=blog_create" aria-current="page">New post</a>
+        <a href="index.php?action=tag_index">Tags</a>
     </nav>
 
     <main class="content">
@@ -67,6 +68,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
                     </div>
                 </div>
 
+                <?php require __DIR__ . '/tag_checkboxes.php'; ?>
             </aside>
         </form>
 

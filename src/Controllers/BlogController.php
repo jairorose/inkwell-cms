@@ -7,13 +7,52 @@ class BlogController
 {
     public function index()
     {
+        $activeTag = trim($_GET['tag'] ?? '');
+
         try
         {
             $pdo = db();
-            $sql = "SELECT * FROM posts WHERE published = TRUE ORDER BY created_at DESC";
+
+            $sql = "SELECT DISTINCT tags.id, tags.name
+                FROM tags
+                JOIN posts_tags ON posts_tags.tag_id = tags.id
+                JOIN posts ON posts.id = posts_tags.post_id
+                WHERE posts.published = TRUE
+                ORDER BY tags.name";
+            $stmt = $pdo->query($sql);
+            $filterTags = $stmt->fetchAll();
+
+            if ($activeTag === '')
+            {
+                $sql = "SELECT * FROM posts WHERE published = TRUE ORDER BY created_at DESC";
+                $stmt = $pdo->query($sql);
+            }
+            else
+            {
+                $sql = "SELECT posts.*
+                    FROM posts
+                    JOIN posts_tags ON posts_tags.post_id = posts.id
+                    JOIN tags ON tags.id = posts_tags.tag_id
+                    WHERE posts.published = TRUE AND tags.name = :tag
+                    ORDER BY posts.created_at DESC";
+                $stmt = $pdo->prepare($sql);
+                $stmt->bindValue(':tag', $activeTag);
+                $stmt->execute();
+            }
+            $posts = $stmt->fetchAll();
+
+            $sql = "SELECT posts_tags.post_id, tags.name
+                FROM posts_tags
+                JOIN tags ON tags.id = posts_tags.tag_id
+                ORDER BY tags.name";
             $stmt = $pdo->query($sql);
 
-            $posts = $stmt->fetchAll();
+            $postTags = [];
+
+            foreach ($stmt->fetchAll() as $row)
+            {
+                $postTags[$row['post_id']][] = $row['name'];
+            }
         }
         catch (PDOException $e)
         {
@@ -26,6 +65,18 @@ class BlogController
     public function create()
     {
         Auth::requireLogin();
+
+        try
+        {
+            $pdo = db();
+            $sql = "SELECT * FROM tags ORDER BY name";
+            $stmt = $pdo->query($sql);
+            $tags = $stmt->fetchAll();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
 
         require '../views/admin/create.php';
     }
@@ -77,6 +128,8 @@ class BlogController
             $stmt->execute();
 
             $id = (int) $stmt->fetchColumn();
+
+            save_post_tags($id, $_POST['tags'] ?? []);
         }
         catch (PDOException $e)
         {
@@ -144,6 +197,20 @@ class BlogController
             not_found();
         }
 
+        try
+        {
+            $pdo = db();
+            $sql = "SELECT * FROM tags ORDER BY name";
+            $stmt = $pdo->query($sql);
+            $tags = $stmt->fetchAll();
+        }
+        catch (PDOException $e)
+        {
+            fail($e);
+        }
+
+        $selectedTagIds = post_tag_ids($id);
+
         require '../views/admin/edit.php';
     }
 
@@ -193,6 +260,8 @@ class BlogController
             $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
             $stmt->bindValue(':id', $id);
             $stmt->execute();
+
+            save_post_tags($id, $_POST['tags'] ?? []);
         }
         catch (PDOException $e)
         {
