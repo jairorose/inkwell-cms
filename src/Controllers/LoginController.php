@@ -6,6 +6,9 @@ use PDOException;
 
 class LoginController
 {
+    private const MAX_ATTEMPTS = 5;
+    private const LOCK_SECONDS = 300; // 5 minutes
+
     public function loginForm()
     {
         Auth::requireGuest();
@@ -81,6 +84,13 @@ class LoginController
         Auth::requireGuest();
         csrf_check();
 
+        if ($this->isLockedOut())
+        {
+            $_SESSION['errors'] = ['Too many failed attempts. Please try again in a few minutes.'];
+            header('Location: index.php?action=auth_login_form');
+            exit;
+        }
+
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
 
@@ -88,6 +98,7 @@ class LoginController
 
         if ($username === '' || $password === '')
         {
+            $this->registerFailedAttempt();
             $_SESSION['errors'] = [ 'Incorrect username or password.' ];
             header('Location: index.php?action=auth_login_form');
             exit;
@@ -112,10 +123,13 @@ class LoginController
 
         if ($dbUser == null || !(password_verify($password, $dbUser['password_hash'])))
         {
+            $this->registerFailedAttempt();
             $_SESSION['errors'] = ["Incorrect username or password."];
             header('Location: index.php?action=auth_login_form');
             exit;
         }
+
+        unset($_SESSION['login_attempts'], $_SESSION['login_locked_until']);
 
         session_regenerate_id(true);
 
@@ -136,5 +150,34 @@ class LoginController
         session_destroy();
         header('Location: index.php?action=auth_login_form');
         exit;
+    }
+
+    private function isLockedOut(): bool
+    {
+        if (!isset($_SESSION['login_locked_until']))
+        {
+            return false;
+        }
+
+        if (time() < $_SESSION['login_locked_until'])
+        {
+            return true;
+        }
+
+        // The lock has expired, so start counting from zero again.
+        unset($_SESSION['login_locked_until']);
+        $_SESSION['login_attempts'] = 0;
+
+        return false;
+    }
+
+    private function registerFailedAttempt(): void
+    {
+        $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
+
+        if ($_SESSION['login_attempts'] >= self::MAX_ATTEMPTS)
+        {
+            $_SESSION['login_locked_until'] = time() + self::LOCK_SECONDS;
+        }
     }
 }
