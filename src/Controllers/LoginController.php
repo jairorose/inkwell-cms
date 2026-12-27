@@ -1,7 +1,8 @@
 <?php
 
-use Database\Connection as Connection;
-use Controllers\Auth as Auth;
+namespace Controllers;
+
+use PDOException;
 
 class LoginController
 {
@@ -9,7 +10,7 @@ class LoginController
     {
         Auth::requireQuest();
 
-        require '../views/admin/login.php';
+        require __DIR__ . '/../../views/admin/login.php';
     }
 
     public function adminDashboard()
@@ -51,7 +52,7 @@ class LoginController
             fail($e);
         }
 
-        require '../views/admin/dashboard.php';
+        require __DIR__ . '/../../views/admin/dashboard.php';
     }
 
     public function showPosts()
@@ -72,7 +73,7 @@ class LoginController
             fail($e);
         }
 
-        require '../views/admin/posts.php';
+        require __DIR__ . '/../../views/admin/posts.php';
     }
 
     public function login()

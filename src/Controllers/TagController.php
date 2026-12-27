@@ -1,7 +1,9 @@
 <?php
 
-use Database\Connection as Connection;
-use Controllers\Auth as Auth;
+namespace Controllers;
+
+use PDO;
+use PDOException;
 
 class TagController
 {
@@ -25,14 +27,14 @@ class TagController
             fail($e);
         }
 
-        require '../views/admin/tags.php';
+        require __DIR__ . '/../../views/admin/tags.php';
     }
 
     public function create()
     {
         Auth::requireLogin();
 
-        require '../views/admin/tag_create.php';
+        require __DIR__ . '/../../views/admin/tag_create.php';
     }
 
     public function store()
@@ -89,7 +91,7 @@ class TagController
 
         $tag = $this->findTag($id);
 
-        require '../views/admin/tag_edit.php';
+        require __DIR__ . '/../../views/admin/tag_edit.php';
     }
 
     public function update(int $id)

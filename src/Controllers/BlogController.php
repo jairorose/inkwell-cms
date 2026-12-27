@@ -1,7 +1,9 @@
 <?php
 
-use Database\Connection as Connection;
-use Controllers\Auth as Auth;
+namespace Controllers;
+
+use PDO;
+use PDOException;
 
 class BlogController
 {
@@ -59,7 +61,7 @@ class BlogController
             fail($e);
         }
 
-        require '../views/blog/index.php';
+        require __DIR__ . '/../../views/blog/index.php';
     }
 
     public function create()
@@ -78,7 +80,7 @@ class BlogController
             fail($e);
         }
 
-        require '../views/admin/create.php';
+        require __DIR__ . '/../../views/admin/create.php';
     }
 
     public function store()
@@ -118,11 +120,15 @@ class BlogController
         try
         {
             $pdo = db();
+            $slug = unique_slug($title);
 
-            $sql = "INSERT INTO posts (title, content, published) VALUES (:title, :content, :published) RETURNING id";
+            $sql = "INSERT INTO posts (user_id, title, slug, content, published)
+        VALUES (:user_id, :title, :slug, :content, :published) RETURNING id";
             $stmt = $pdo->prepare($sql);
 
+            $stmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
             $stmt->bindValue(':title', $title);
+            $stmt->bindValue(':slug', $slug);
             $stmt->bindValue(':content', $content);
             $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
             $stmt->execute();
@@ -168,7 +174,7 @@ class BlogController
 
         if ($post === false) not_found();
 
-        require '../views/blog/show.php';
+        require __DIR__ . '/../../views/blog/show.php';
     }
 
     public function edit(int $id)
@@ -211,7 +217,7 @@ class BlogController
 
         $selectedTagIds = post_tag_ids($id);
 
-        require '../views/admin/edit.php';
+        require __DIR__ . '/../../views/admin/edit.php';
     }
 
     public function update(int $id)

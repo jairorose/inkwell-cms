@@ -1,5 +1,9 @@
 <?php
 
+use Controllers\BlogController;
+use Controllers\LoginController;
+use Controllers\TagController;
+
 // Never show PHP errors on screen; log them server-side instead.
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
@@ -17,9 +21,9 @@ session_start();
 require __DIR__ . '/../src/Database/Connection.php';
 require __DIR__ . '/../src/Controllers/Auth.php';
 require __DIR__ . '/../src/Helpers.php';
-require '../src/Controllers/BlogController.php';
-require '../src/Controllers/LoginController.php';
-require '../src/Controllers/TagController.php';
+require __DIR__ . '/../src/Controllers/BlogController.php';
+require __DIR__ . '/../src/Controllers/LoginController.php';
+require __DIR__ . '/../src/Controllers/TagController.php';
 
 $blog = new BlogController();
 $auth = new LoginController();

@@ -45,7 +45,7 @@ function csrf_check(): void
  */
 function db(): PDO
 {
-    return \Database\Connection::get()->connect();
+    return \Database\Connection::get();
 }
 
 /**
@@ -147,4 +147,52 @@ function excerpt(string $content, int $maxLength = 100): string
     }
 
     return $short . '…';
+}
+
+/**
+ * Turn a title into a URL-friendly slug.
+ */
+function unique_slug(string $title, int $ignoreId = 0): string
+{
+    $base = strtolower(trim($title));
+    $base = trim(preg_replace('/[^a-z0-9]+/', '-', $base), '-');
+    $base = substr($base, 0, 200);
+
+    if ($base === '')
+    {
+        $base = 'post';
+    }
+
+    $slug = $base;
+    $suffix = 2;
+
+    while (slug_exists($slug, $ignoreId))
+    {
+        $slug = $base . '-' . $suffix;
+        $suffix++;
+    }
+
+    return $slug;
+}
+
+/**
+ * Check whether another post already uses this slug.
+ */
+function slug_exists(string $slug, int $ignoreId = 0): bool
+{
+    try
+    {
+        $pdo = db();
+        $sql = "SELECT COUNT(*) FROM posts WHERE slug = :slug AND id != :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':slug', $slug);
+        $stmt->bindValue(':id', $ignoreId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchColumn() > 0;
+    }
+    catch (PDOException $e)
+    {
+        fail($e);
+    }
 }
