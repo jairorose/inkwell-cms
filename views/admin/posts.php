@@ -17,24 +17,26 @@ require __DIR__ . '/../partials/header.php';
         <?php foreach ($posts as $post): ?>
             <div class="row">
                 <div>
-                    <a class="title" href="index.php?action=blog_edit&id=<?= $post['id'] ?>">
-                        <?= esc($post['title']) ?>
+                    <a class="title" href="index.php?action=blog_edit&amp;id=<?= $post->id ?>">
+                        <?= esc($post->title) ?>
                     </a>
                     <div class="actions">
-                        <a class="link" href="index.php?action=blog_edit&id=<?= $post['id'] ?>">Edit</a>
-                        <a class="link" href="index.php?action=blog_show&id=<?= $post['id'] ?>">View</a>
+                        <a class="link" href="index.php?action=blog_edit&amp;id=<?= $post->id ?>">Edit</a>
+                        <?php if ($post->published): ?>
+                            <a class="link" href="index.php?action=blog_show&amp;id=<?= $post->id ?>">View</a>
+                        <?php endif; ?>
                         <form class="delete-form" action="index.php" method="post"
                               data-confirm="Delete this post?">
                             <?= csrf_field(); ?>
                             <input type="hidden" name="action" value="blog_destroy">
-                            <input type="hidden" name="id" value="<?= $post['id'] ?>">
+                            <input type="hidden" name="id" value="<?= $post->id ?>">
                             <button type="submit" class="link red">Delete</button>
                         </form>
                     </div>
                 </div>
-                <span class="hide-small"><?= esc($post['created_at']) ?></span>
-                <span class="badge <?= $post['published'] ? 'published' : 'draft' ?>">
-                    <?= $post['published'] ? 'Live' : 'Draft' ?>
+                <span class="hide-small"><?= esc($post->createdAt) ?></span>
+                <span class="badge <?= $post->published ? 'published' : 'draft' ?>">
+                    <?= $post->published ? 'Live' : 'Draft' ?>
                 </span>
             </div>
         <?php endforeach; ?>

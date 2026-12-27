@@ -2,7 +2,7 @@
 
 namespace Controllers;
 
-use PDO;
+use Models\Tag;
 use PDOException;
 
 class TagController
@@ -13,14 +13,7 @@ class TagController
 
         try
         {
-            $pdo = db();
-            $sql = "SELECT tags.*, COUNT(posts_tags.post_id) AS post_count
-                    FROM tags
-                    LEFT JOIN posts_tags ON posts_tags.tag_id = tags.id
-                    GROUP BY tags.id
-                    ORDER BY tags.name";
-            $stmt = $pdo->query($sql);
-            $tags = $stmt->fetchAll();
+            $tags = Tag::allWithPostCount();
         }
         catch (PDOException $e)
         {
@@ -44,21 +37,7 @@ class TagController
 
         $name = trim($_POST['name'] ?? '');
 
-        $errors = null;
-
-        if ($name === '')
-        {
-            $errors['name'] = 'Name is required.';
-        }
-        elseif (mb_strlen($name) > 50)
-        {
-            $errors['name'] = 'Name must be 50 characters or less.';
-        }
-
-        if ($errors === null && $this->nameExists($name))
-        {
-            $errors['name'] = 'A tag with this name already exists.';
-        }
+        $errors = $this->validate($name);
 
         if ($errors !== null)
         {
@@ -70,11 +49,7 @@ class TagController
 
         try
         {
-            $pdo = db();
-            $sql = "INSERT INTO tags (name) VALUES (:name)";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':name', $name);
-            $stmt->execute();
+            Tag::create($name);
         }
         catch (PDOException $e)
         {
@@ -103,21 +78,7 @@ class TagController
 
         $name = trim($_POST['name'] ?? '');
 
-        $errors = null;
-
-        if ($name === '')
-        {
-            $errors['name'] = 'Name is required.';
-        }
-        elseif (mb_strlen($name) > 50)
-        {
-            $errors['name'] = 'Name must be 50 characters or less.';
-        }
-
-        if ($errors === null && $this->nameExists($name, $id))
-        {
-            $errors['name'] = 'A tag with this name already exists.';
-        }
+        $errors = $this->validate($name, $id);
 
         if ($errors !== null)
         {
@@ -129,12 +90,7 @@ class TagController
 
         try
         {
-            $pdo = db();
-            $sql = "UPDATE tags SET name = :name WHERE id = :id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':name', $name);
-            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
+            $tag->rename($name);
         }
         catch (PDOException $e)
         {
@@ -152,11 +108,14 @@ class TagController
 
         try
         {
-            $pdo = db();
-            $sql = "DELETE FROM tags WHERE id = :id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
+            $tag = Tag::find($id);
+
+            if ($tag === null)
+            {
+                not_found();
+            }
+
+            $tag->delete();
         }
         catch (PDOException $e)
         {
@@ -167,46 +126,51 @@ class TagController
         exit;
     }
 
-    private function findTag(int $id)
+    /**
+     * Validation rules shared by store() and update().
+     *
+     * @return array<string, string>|null
+     */
+    private function validate(string $name, int $exceptId = 0): ?array
+    {
+        $errors = null;
+
+        if ($name === '')
+        {
+            $errors['name'] = 'Name is required.';
+        }
+        elseif (mb_strlen($name) > 50)
+        {
+            $errors['name'] = 'Name must be 50 characters or less.';
+        }
+
+        if ($errors === null && Tag::nameExists($name, $exceptId))
+        {
+            $errors['name'] = 'A tag with this name already exists.';
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Load a tag or stop with a 404 when it does not exist.
+     */
+    private function findTag(int $id): Tag
     {
         try
         {
-            $pdo = db();
-            $sql = "SELECT * FROM tags WHERE id = :id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
-            $tag = $stmt->fetch();
+            $tag = Tag::find($id);
         }
         catch (PDOException $e)
         {
             fail($e);
         }
 
-        if ($tag === false)
+        if ($tag === null)
         {
             not_found();
         }
 
         return $tag;
     }
-
-    private function nameExists(string $name, int $exceptId = 0)
-    {
-        try
-        {
-            $pdo = db();
-            $sql = "SELECT COUNT(*) FROM tags WHERE name = :name AND id != :except_id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':name', $name);
-            $stmt->bindValue(':except_id', $exceptId, PDO::PARAM_INT);
-            $stmt->execute();
-            return $stmt->fetchColumn() > 0;
-        }
-        catch (PDOException $e)
-        {
-            fail($e);
-        }
-    }
-
 }

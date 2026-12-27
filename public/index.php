@@ -18,12 +18,19 @@ session_set_cookie_params([
 
 session_start();
 
-require __DIR__ . '/../src/Database/Connection.php';
-require __DIR__ . '/../src/Controllers/Auth.php';
 require __DIR__ . '/../src/Helpers.php';
-require __DIR__ . '/../src/Controllers/BlogController.php';
-require __DIR__ . '/../src/Controllers/LoginController.php';
-require __DIR__ . '/../src/Controllers/TagController.php';
+
+// PSR-4-style autoloader: Models\Post -> src/Models/Post.php,
+// Controllers\BlogController -> src/Controllers/BlogController.php, etc.
+spl_autoload_register(function (string $class): void
+{
+    $file = __DIR__ . '/../src/' . str_replace('\\', '/', $class) . '.php';
+
+    if (is_file($file))
+    {
+        require $file;
+    }
+});
 
 session_enforce_timeout();
 
@@ -72,7 +79,4 @@ match ($action)
     'tag_update' => $tag->update((int)$id),
     'tag_destroy' => $tag->destroy((int)$id),
     default => $blog->index()
-}
-
-?>
-
+};

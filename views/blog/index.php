@@ -13,7 +13,7 @@ require __DIR__ . '/../partials/header.php';
     <nav class="filter" aria-label="Filter by tag">
         <a href="index.php"<?= $activeTag === '' ? ' aria-current="true"' : '' ?>>All</a>
         <?php foreach ($filterTags as $tag): ?>
-            <a href="index.php?tag=<?= urlencode($tag['name']) ?>"<?= $activeTag === $tag['name'] ? ' aria-current="true"' : '' ?>><?= esc($tag['name']) ?></a>
+            <a href="index.php?tag=<?= urlencode($tag->name) ?>"<?= $activeTag === $tag->name ? ' aria-current="true"' : '' ?>><?= esc($tag->name) ?></a>
         <?php endforeach; ?>
     </nav>
 
@@ -22,14 +22,14 @@ require __DIR__ . '/../partials/header.php';
             <p class="empty"><?= $activeTag === '' ? 'No blogs to see here..' : 'No posts with this tag yet.' ?></p>
         <?php else: ?>
             <?php foreach ($posts as $post): ?>
-                <a class="card" href="index.php?action=blog_show&id=<?= $post['id'] ?>">
+                <a class="card" href="index.php?action=blog_show&amp;id=<?= $post->id ?>">
                     <div class="cover c0"></div>
                     <div class="card-text">
-                        <h2><?= esc($post['title']) ?></h2>
-                        <p><?= esc(excerpt($post['content'])) ?></p>
-                        <?php if (!empty($postTags[$post['id']])): ?>
+                        <h2><?= esc($post->title) ?></h2>
+                        <p><?= esc(excerpt($post->content)) ?></p>
+                        <?php if (!empty($postTags[$post->id])): ?>
                             <div class="tags">
-                                <?php foreach ($postTags[$post['id']] as $name): ?>
+                                <?php foreach ($postTags[$post->id] as $name): ?>
                                     <span class="tag"><?= esc($name) ?></span>
                                 <?php endforeach; ?>
                             </div>

@@ -2,7 +2,8 @@
 
 namespace Controllers;
 
-use PDO;
+use Models\Post;
+use Models\Tag;
 use PDOException;
 
 class BlogController
@@ -13,48 +14,9 @@ class BlogController
 
         try
         {
-            $pdo = db();
-
-            $sql = "SELECT DISTINCT tags.id, tags.name
-                FROM tags
-                JOIN posts_tags ON posts_tags.tag_id = tags.id
-                JOIN posts ON posts.id = posts_tags.post_id
-                WHERE posts.published = TRUE
-                ORDER BY tags.name";
-            $stmt = $pdo->query($sql);
-            $filterTags = $stmt->fetchAll();
-
-            if ($activeTag === '')
-            {
-                $sql = "SELECT * FROM posts WHERE published = TRUE ORDER BY created_at DESC";
-                $stmt = $pdo->query($sql);
-            }
-            else
-            {
-                $sql = "SELECT posts.*
-                    FROM posts
-                    JOIN posts_tags ON posts_tags.post_id = posts.id
-                    JOIN tags ON tags.id = posts_tags.tag_id
-                    WHERE posts.published = TRUE AND tags.name = :tag
-                    ORDER BY posts.created_at DESC";
-                $stmt = $pdo->prepare($sql);
-                $stmt->bindValue(':tag', $activeTag);
-                $stmt->execute();
-            }
-            $posts = $stmt->fetchAll();
-
-            $sql = "SELECT posts_tags.post_id, tags.name
-                FROM posts_tags
-                JOIN tags ON tags.id = posts_tags.tag_id
-                ORDER BY tags.name";
-            $stmt = $pdo->query($sql);
-
-            $postTags = [];
-
-            foreach ($stmt->fetchAll() as $row)
-            {
-                $postTags[$row['post_id']][] = $row['name'];
-            }
+            $filterTags = Tag::usedByPublishedPosts();
+            $posts = Post::published($activeTag);
+            $postTags = Tag::namesByPostId();
         }
         catch (PDOException $e)
         {
@@ -70,10 +32,7 @@ class BlogController
 
         try
         {
-            $pdo = db();
-            $sql = "SELECT * FROM tags ORDER BY name";
-            $stmt = $pdo->query($sql);
-            $tags = $stmt->fetchAll();
+            $tags = Tag::all();
         }
         catch (PDOException $e)
         {
@@ -92,21 +51,7 @@ class BlogController
         $content = trim($_POST['content'] ?? '');
         $published = ($_POST['status'] ?? '') === 'published';
 
-        $errors = null;
-
-        if ($title === '')
-        {
-            $errors['title'] = 'Title is required.';
-        }
-        elseif (mb_strlen($title) > 255)
-        {
-            $errors['title'] = 'Title must be 255 characters or less.';
-        }
-
-        if ($content === '')
-        {
-            $errors['content'] = 'Content is required.';
-        }
+        $errors = $this->validate($title, $content);
 
         if ($errors !== null)
         {
@@ -119,23 +64,8 @@ class BlogController
 
         try
         {
-            $pdo = db();
-            $slug = unique_slug($title);
-
-            $sql = "INSERT INTO posts (user_id, title, slug, content, published)
-        VALUES (:user_id, :title, :slug, :content, :published) RETURNING id";
-            $stmt = $pdo->prepare($sql);
-
-            $stmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
-            $stmt->bindValue(':title', $title);
-            $stmt->bindValue(':slug', $slug);
-            $stmt->bindValue(':content', $content);
-            $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
-            $stmt->execute();
-
-            $id = (int) $stmt->fetchColumn();
-
-            save_post_tags($id, $_POST['tags'] ?? []);
+            $post = Post::create($_SESSION['user_id'], $title, $content, $published);
+            $post->setTags($_POST['tags'] ?? []);
         }
         catch (PDOException $e)
         {
@@ -144,7 +74,7 @@ class BlogController
 
         if ($published)
         {
-            header("Location: index.php?action=blog_show&id=$id");
+            header('Location: index.php?action=blog_show&id=' . $post->id);
         }
         else
         {
@@ -157,22 +87,17 @@ class BlogController
     {
         try
         {
-            $pdo = db();
-
-            $sql = "SELECT * FROM posts WHERE id = :id AND published = TRUE";
-            $stmt = $pdo->prepare($sql);
-
-            $stmt->bindValue(':id', $id);
-            $stmt->execute();
-
-            $post = $stmt->fetch();
+            $post = Post::findPublished($id);
         }
         catch (PDOException $e)
         {
             fail($e);
         }
 
-        if ($post === false) not_found();
+        if ($post === null)
+        {
+            not_found();
+        }
 
         require __DIR__ . '/../../views/blog/show.php';
     }
@@ -183,39 +108,21 @@ class BlogController
 
         try
         {
-            $pdo = db();
+            $post = Post::find($id);
 
-            $sql = "SELECT * FROM posts WHERE id = :id";
-            $stmt = $pdo->prepare($sql);
+            if ($post === null)
+            {
+                not_found();
+            }
 
-            $stmt->bindValue(':id', $id);
-            $stmt->execute();
-
-            $post = $stmt->fetch();
+            $tags = Tag::all();
         }
         catch (PDOException $e)
         {
             fail($e);
         }
 
-        if ($post === false)
-        {
-            not_found();
-        }
-
-        try
-        {
-            $pdo = db();
-            $sql = "SELECT * FROM tags ORDER BY name";
-            $stmt = $pdo->query($sql);
-            $tags = $stmt->fetchAll();
-        }
-        catch (PDOException $e)
-        {
-            fail($e);
-        }
-
-        $selectedTagIds = post_tag_ids($id);
+        $selectedTagIds = $post->tagIds();
 
         require __DIR__ . '/../../views/admin/edit.php';
     }
@@ -229,45 +136,28 @@ class BlogController
         $content = trim($_POST['content'] ?? '');
         $published = ($_POST['status'] ?? '') === 'published';
 
-        $errors = null;
-
-        if ($title === '')
-        {
-            $errors['title'] = 'Title is required.';
-        }
-        elseif (mb_strlen($title) > 255)
-        {
-            $errors['title'] = 'Title must be 255 characters or less.';
-        }
-
-        if ($content === '')
-        {
-            $errors['content'] = 'Content is required.';
-        }
+        $errors = $this->validate($title, $content);
 
         if ($errors !== null)
         {
             $_SESSION['errors'] = $errors;
-            $_SESSION['old'] = [ 'title' => $title, 'content' => $content ];
+            $_SESSION['old'] = ['title' => $title, 'content' => $content];
 
-            header('Location: index.php?action=blog_create');
+            header("Location: index.php?action=blog_edit&id=$id");
             exit;
         }
 
         try
         {
-            $pdo = db();
+            $post = Post::find($id);
 
-            $sql = "UPDATE posts SET title = :title, content = :content, published = :published WHERE id = :id";
-            $stmt = $pdo->prepare($sql);
+            if ($post === null)
+            {
+                not_found();
+            }
 
-            $stmt->bindValue(':title', $title);
-            $stmt->bindValue(':content', $content);
-            $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
-            $stmt->bindValue(':id', $id);
-            $stmt->execute();
-
-            save_post_tags($id, $_POST['tags'] ?? []);
+            $post->update($title, $content, $published);
+            $post->setTags($_POST['tags'] ?? []);
         }
         catch (PDOException $e)
         {
@@ -276,7 +166,7 @@ class BlogController
 
         if ($published)
         {
-            header("Location: index.php?action=blog_show&id=$id");
+            header('Location: index.php?action=blog_show&id=' . $post->id);
         }
         else
         {
@@ -292,23 +182,47 @@ class BlogController
 
         try
         {
-            $pdo = db();
+            $post = Post::find($id);
 
-            $sql = "DELETE FROM posts WHERE id = :id";
-            $stmt = $pdo->prepare($sql);
+            if ($post === null)
+            {
+                not_found();
+            }
 
-            $stmt->bindValue(':id', $id);
-            $stmt->execute();
+            $post->delete();
         }
         catch (PDOException $e)
         {
             fail($e);
         }
 
-        header("Location: index.php?action=auth_show_posts");
+        header('Location: index.php?action=auth_show_posts');
         exit;
     }
+
+    /**
+     * Validation rules shared by store() and update().
+     *
+     * @return array<string, string>|null
+     */
+    private function validate(string $title, string $content): ?array
+    {
+        $errors = null;
+
+        if ($title === '')
+        {
+            $errors['title'] = 'Title is required.';
+        }
+        elseif (mb_strlen($title) > 255)
+        {
+            $errors['title'] = 'Title must be 255 characters or less.';
+        }
+
+        if ($content === '')
+        {
+            $errors['content'] = 'Content is required.';
+        }
+
+        return $errors;
+    }
 }
-
-
-
