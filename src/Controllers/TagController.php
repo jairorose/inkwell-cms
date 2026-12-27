@@ -2,7 +2,6 @@
 
 namespace Controllers;
 
-use Controllers\Auth as Auth;
 use PDO;
 use PDOException;
 

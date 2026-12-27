@@ -2,7 +2,6 @@
 
 namespace Controllers;
 
-use Controllers\Auth as Auth;
 use PDO;
 use PDOException;
 
@@ -121,11 +120,15 @@ class BlogController
         try
         {
             $pdo = db();
+            $slug = unique_slug($title);
 
-            $sql = "INSERT INTO posts (title, content, published) VALUES (:title, :content, :published) RETURNING id";
+            $sql = "INSERT INTO posts (user_id, title, slug, content, published)
+        VALUES (:user_id, :title, :slug, :content, :published) RETURNING id";
             $stmt = $pdo->prepare($sql);
 
+            $stmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
             $stmt->bindValue(':title', $title);
+            $stmt->bindValue(':slug', $slug);
             $stmt->bindValue(':content', $content);
             $stmt->bindValue(':published', $published, PDO::PARAM_BOOL);
             $stmt->execute();
