@@ -134,7 +134,6 @@ class LoginController
         session_regenerate_id(true);
 
         $_SESSION['user_id'] = $dbUser['id'];
-        $_SESSION['user_id'] = $dbUser['id'];
         $_SESSION['last_activity'] = time();
 
         header('Location: index.php?action=auth_dashboard');

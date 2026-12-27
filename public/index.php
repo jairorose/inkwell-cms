@@ -18,14 +18,14 @@ session_set_cookie_params([
 
 session_start();
 
-session_enforce_timeout();
-
 require __DIR__ . '/../src/Database/Connection.php';
 require __DIR__ . '/../src/Controllers/Auth.php';
 require __DIR__ . '/../src/Helpers.php';
 require __DIR__ . '/../src/Controllers/BlogController.php';
 require __DIR__ . '/../src/Controllers/LoginController.php';
 require __DIR__ . '/../src/Controllers/TagController.php';
+
+session_enforce_timeout();
 
 $blog = new BlogController();
 $auth = new LoginController();
