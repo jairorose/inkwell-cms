@@ -44,8 +44,7 @@ require __DIR__ . '/../partials/header.php';
         </aside>
     </form>
 
-    <form class="delete-post" method="post" action="index.php"
-          onsubmit="return confirm('Delete this post?')">
+    <form class="delete-post" method="post" action="index.php" data-confirm="Delete this post?">
         <input type="hidden" name="action" value="blog_destroy">
         <input type="hidden" name="id" value="<?= (int) $post['id'] ?>">
         <?= csrf_field(); ?>

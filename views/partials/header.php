@@ -12,6 +12,7 @@ $activeMenu = $activeMenu ?? null;
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/<?= $activeMenu !== null ? 'admin' : 'public' ?>.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
 <?php if ($activeMenu !== null): ?>

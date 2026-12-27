@@ -32,9 +32,10 @@ require __DIR__ . '/../partials/header.php';
                     <a class="title" href="index.php?action=tag_edit&id=<?= $tag['id'] ?>"><?= esc($tag['name']) ?></a>
                     <div class="actions">
                         <a class="link" href="index.php?action=tag_edit&id=<?= $tag['id'] ?>">Edit</a>
-                        <form class="delete-form" action="index.php?action=tag_destroy" method="post"
-                              onsubmit="return confirm('Delete this tag?')">
+                        <form class="delete-form" action="index.php" method="post"
+                              data-confirm="Delete this tag?">
                             <?= csrf_field(); ?>
+                            <input type="hidden" name="action" value="tag_destroy">
                             <input type="hidden" name="id" value="<?= $tag['id'] ?>">
                             <button type="submit" class="link red">Delete</button>
                         </form>

@@ -18,6 +18,8 @@ session_set_cookie_params([
 
 session_start();
 
+session_enforce_timeout();
+
 require __DIR__ . '/../src/Database/Connection.php';
 require __DIR__ . '/../src/Controllers/Auth.php';
 require __DIR__ . '/../src/Helpers.php';
@@ -31,6 +33,23 @@ $tag = new TagController();
 
 $action = $_POST['action'] ?? $_GET['action'] ?? 'blog_index';
 $id = $_POST['id'] ?? $_GET['id'] ?? null;
+
+// These actions change data, so they are only allowed as a POST request.
+$postOnlyActions = [
+    'blog_store',
+    'blog_update',
+    'blog_destroy',
+    'auth_login',
+    'auth_logout',
+    'tag_store',
+    'tag_update',
+    'tag_destroy',
+];
+
+if (in_array($action, $postOnlyActions, true) && $_SERVER['REQUEST_METHOD'] !== 'POST')
+{
+    method_not_allowed();
+}
 
 match ($action)
 {
