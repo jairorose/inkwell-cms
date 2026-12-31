@@ -1,0 +1,8 @@
+; Copy this file to database.ini and fill in your local PostgreSQL credentials.
+; database.ini is listed in .gitignore and must never be committed.
+
+host = localhost
+port = 5432
+database = inkwell
+user = postgres
+password = CHANGE_ME
