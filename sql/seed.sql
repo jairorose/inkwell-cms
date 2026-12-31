@@ -1,5 +1,5 @@
--- Seed data for Inkwell CMS (PostgreSQL)
--- Run AFTER sql/database_setup.sql
+-- Seed data for Inkwell CMS (works on both PostgreSQL and MySQL)
+-- Run AFTER the database_setup file for your database engine.
 
 BEGIN;
 

@@ -18,21 +18,20 @@ class Connection
 
     private static function connect(): \PDO
     {
-        $parameters = parse_ini_file(__DIR__ . '/database.ini');
+        $params = parse_ini_file(__DIR__ . '/database.ini');
 
-        if ($parameters === false)
+        if ($params === false)
         {
-            throw new \Exception("Error loading database file");
+            throw new \RuntimeException("Error loading database file");
         }
 
-        $connectionString = sprintf("pgsql:host=%s;port=%s;dbname=%s;user=%s;password=%s",
-            $parameters["host"],
-            $parameters["port"],
-            $parameters["database"],
-            $parameters["user"],
-            $parameters["password"]);
+        $dsn = match ($params['driver'])
+        {
+            'pgsql' => "pgsql:host={$params['host']};port={$params['port']};dbname={$params['database']}",
+            'mysql' => "mysql:host={$params['host']};port={$params['port']};dbname={$params['database']};charset=utf8mb4",
+        };
 
-        $pdo = new \PDO($connectionString);
+        $pdo = new \PDO($dsn, $params['user'], $params['password']);
         $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
         return $pdo;

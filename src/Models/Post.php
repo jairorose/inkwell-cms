@@ -87,14 +87,14 @@ class Post
 
     /**
      * Insert a new post with a unique slug and return it.
+     * lastInsertId() works on both PostgreSQL and MySQL via PDO.
      */
     public static function create(int $userId, string $title, string $content, bool $published): self
     {
         $slug = self::uniqueSlug($title);
 
         $sql = "INSERT INTO posts (user_id, title, slug, content, published)
-                VALUES (:user_id, :title, :slug, :content, :published)
-                RETURNING *";
+                VALUES (:user_id, :title, :slug, :content, :published)";
         $stmt = Connection::get()->prepare($sql);
 
         $stmt->bindValue(':user_id', $userId, \PDO::PARAM_INT);
@@ -104,7 +104,7 @@ class Post
         $stmt->bindValue(':published', $published, \PDO::PARAM_BOOL);
         $stmt->execute();
 
-        return self::fromRow($stmt->fetch());
+        return self::find((int) Connection::get()->lastInsertId());
     }
 
     /**
