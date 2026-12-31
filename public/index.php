@@ -58,25 +58,32 @@ if (in_array($action, $postOnlyActions, true) && $_SERVER['REQUEST_METHOD'] !== 
     method_not_allowed();
 }
 
-match ($action)
+try
 {
-    'blog_index' => $blog->index(),
-    'blog_create' => $blog->create(),
-    'blog_store' => $blog->store(),
-    'blog_show' => $blog->show((int)$id),
-    'blog_edit' => $blog->edit((int)$id),
-    'blog_update' => $blog->update((int)$id),
-    'blog_destroy' => $blog->destroy((int)$id),
-    'auth_login_form' => $auth->loginForm(),
-    'auth_dashboard' => $auth->adminDashboard(),
-    'auth_show_posts' => $auth->showPosts(),
-    'auth_login' => $auth->login(),
-    'auth_logout' => $auth->logout(),
-    'tag_index' => $tag->index(),
-    'tag_create' => $tag->create(),
-    'tag_store' => $tag->store(),
-    'tag_edit' => $tag->edit((int)$id),
-    'tag_update' => $tag->update((int)$id),
-    'tag_destroy' => $tag->destroy((int)$id),
-    default => $blog->index()
-};
+    match ($action)
+    {
+        'blog_index' => $blog->index(),
+        'blog_create' => $blog->create(),
+        'blog_store' => $blog->store(),
+        'blog_show' => $blog->show((int)$id),
+        'blog_edit' => $blog->edit((int)$id),
+        'blog_update' => $blog->update((int)$id),
+        'blog_destroy' => $blog->destroy((int)$id),
+        'auth_login_form' => $auth->loginForm(),
+        'auth_dashboard' => $auth->adminDashboard(),
+        'auth_show_posts' => $auth->showPosts(),
+        'auth_login' => $auth->login(),
+        'auth_logout' => $auth->logout(),
+        'tag_index' => $tag->index(),
+        'tag_create' => $tag->create(),
+        'tag_store' => $tag->store(),
+        'tag_edit' => $tag->edit((int)$id),
+        'tag_update' => $tag->update((int)$id),
+        'tag_destroy' => $tag->destroy((int)$id),
+        default => $blog->index()
+    };
+}
+catch (Throwable $e)
+{
+    fail($e);
+}

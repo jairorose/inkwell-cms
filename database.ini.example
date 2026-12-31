@@ -1,6 +1,9 @@
-; Copy this file to database.ini and fill in your local PostgreSQL credentials.
-; database.ini is listed in .gitignore and must never be committed.
+; Copy this file to src/Database/database.ini and fill in your local database credentials.
+; src/Database/database.ini is listed in .gitignore and must never be committed.
+; Supported drivers: pgsql (PostgreSQL) and mysql (MySQL / MariaDB).
+; When the driver key is missing, PostgreSQL (pgsql) is assumed.
 
+driver = pgsql
 host = localhost
 port = 5432
 database = inkwell

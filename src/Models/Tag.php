@@ -99,16 +99,17 @@ class Tag
 
     /**
      * Insert a new tag and return it with its generated id.
+     * lastInsertId() works on both PostgreSQL and MySQL via PDO.
      */
     public static function create(string $name): self
     {
         $stmt = Connection::get()->prepare(
-            "INSERT INTO tags (name) VALUES (:name) RETURNING id, name, created_at"
+            "INSERT INTO tags (name) VALUES (:name)"
         );
         $stmt->bindValue(':name', $name);
         $stmt->execute();
 
-        return self::fromRow($stmt->fetch());
+        return self::find((int) Connection::get()->lastInsertId());
     }
 
     public static function count(): int
