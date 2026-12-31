@@ -4,6 +4,7 @@ namespace Database;
 
 class Connection
 {
+    private const DEFAULT_DRIVER = 'pgsql';
     private static ?\PDO $pdo = null;
 
     public static function get(): \PDO
@@ -25,10 +26,15 @@ class Connection
             throw new \RuntimeException("Error loading database file");
         }
 
-        $dsn = match ($params['driver'])
+        $driver = $params['driver'] ?? self::DEFAULT_DRIVER;
+
+        $dsn = match ($driver)
         {
             'pgsql' => "pgsql:host={$params['host']};port={$params['port']};dbname={$params['database']}",
             'mysql' => "mysql:host={$params['host']};port={$params['port']};dbname={$params['database']};charset=utf8mb4",
+            default => throw new \RuntimeException(
+                "Unsupported database driver in database.ini: '$driver' (use pgsql or mysql)"
+            ),
         };
 
         $pdo = new \PDO($dsn, $params['user'], $params['password']);

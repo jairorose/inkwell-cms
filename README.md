@@ -41,10 +41,10 @@ Inkwell is a small blog CMS written in object-oriented PHP (MVC), backed by a re
 3. Copy the configuration file and fill in your local database credentials:
 
    ```bash
-   cp database.ini.example database.ini
+   cp database.ini.example src/Database/database.ini
    ```
 
-   Edit `database.ini`: set `driver = pgsql`, and `host`, `port`, `database`, `user` and `password`. `database.ini` is listed in `.gitignore` and must never be committed.
+   Edit `src/Database/database.ini`: set `driver = pgsql`, and `host`, `port`, `database`, `user` and `password`. `database.ini` is listed in `.gitignore` and must never be committed. When the `driver` key is missing, the application assumes PostgreSQL.
 
 4. Start the application:
 
@@ -67,7 +67,7 @@ Inkwell is a small blog CMS written in object-oriented PHP (MVC), backed by a re
 
    On shared hosting your host usually creates the database and user for you; skip the create step and use those credentials.
 
-3. Copy `database.ini.example` to `database.ini`, set `driver = mysql`, `port = 3306` and fill in the credentials from your host.
+3. Copy `database.ini.example` to `src/Database/database.ini`, set `driver = mysql`, `port = 3306` and fill in the credentials from your host.
 
 4. Point the web server document root at `public/` (or start locally with `php -S localhost:8000 -t public`).
 
