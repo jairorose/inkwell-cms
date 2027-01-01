@@ -39,10 +39,11 @@ $activeMenu = $activeMenu ?? null;
 <header class="topbar">
     <nav class="topbar-inner" aria-label="Main">
         <a class="brand" href="index.php">Inkwell</a>
-        <a href="index.php?action=blog_index">Blog</a>
         <?php if (!isset($_SESSION['user_id'])): ?>
+            <a href="index.php?action=blog_index">Blog</a>
             <a href="index.php?action=auth_login_form">Log in</a>
         <?php else: ?>
+            <a href="index.php?action=auth_dashboard">Dashboard</a>
             <form class="inline-form" action="index.php" method="post">
                 <input type="hidden" name="action" value="auth_logout">
                 <?= csrf_field(); ?>

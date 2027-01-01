@@ -188,6 +188,20 @@ a.tag:hover {
     padding-bottom: 96px;
 }
 
+.admin-bar {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+    text-align: right;
+    font-size: 14px;
+}
+
+.article-admin {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 22px 100px;
+}
+
 @media (max-width: 720px) {
     .card:first-child .cover,
     .article .cover {

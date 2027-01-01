@@ -5,7 +5,12 @@ require __DIR__ . '/../partials/header.php';
 ?>
 
 <main class="public">
-    <article class="article">
+    <?php if (isset($_SESSION['user_id'])): ?>
+        <div class="admin-bar">
+            <a href="index.php?action=blog_edit&id=<?= $post->id ?>">Edit this post</a>
+        </div>
+    <?php endif; ?>
+    <article class="article <?= isset($_SESSION['user_id']) ? 'article-admin' : '' ?>">
         <div class="kicker"><?= esc($post->createdAt) ?></div>
         <h1><?= esc($post->title) ?></h1>
         <div class="cover c0"></div>
